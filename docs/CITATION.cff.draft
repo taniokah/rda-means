@@ -1,0 +1,11 @@
+# Candidate metadata; review author order/rights and repository URL before renaming to CITATION.cff.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "RDA-means: Relocation with Delta Updates and Annealing"
+type: software
+version: 0.4.0rc1
+authors:
+  - family-names: Tanioka
+    given-names: Hiroki
+    affiliation: Tokushima University
+# Add repository-code, approved release date, license and DOI only when confirmed.
