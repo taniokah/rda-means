@@ -1,5 +1,9 @@
 # RDA-means
 
+<p align="center">
+  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+</p>
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.

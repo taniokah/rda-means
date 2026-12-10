@@ -1,5 +1,9 @@
 # RDA-means — 日本語
 
+<p align="center">
+  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+</p>
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
 
 Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**リリース候補版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0rc1` です。
