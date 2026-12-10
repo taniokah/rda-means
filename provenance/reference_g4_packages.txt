@@ -1,0 +1,11 @@
+# Historical Fix6 snapshot; informational only, do not blindly pip install.
+cuml-cu13==26.6.0
+cupy-cuda13x==14.0.1
+numba==0.64.0
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+threadpoolctl==3.7.0
+torch==2.14.1+cu130
+triton==3.8.0

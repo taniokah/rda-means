@@ -1,0 +1,54 @@
+[
+  {
+    "series": "cpu_v158",
+    "archive_sha256": "2ffbb49a7e75dae7217231b547e3e3cc374295f669e9861dd73c4be890f93bf0",
+    "seeds": [
+      950501,
+      950502,
+      950503,
+      950504,
+      950505
+    ],
+    "rows": 10244,
+    "output_sha256": "80e0d0ec37bf916147ff1e8e16da4a09c41a46aeebcfd77d4e3574cb647659ba"
+  },
+  {
+    "series": "hartigan_v160_fix2",
+    "archive_sha256": "0083ec8cac88a370e8a6cf0cdde76847da531a831efa93bc57472989d0436e10",
+    "seeds": [
+      960501,
+      960502,
+      960503,
+      960504,
+      960505
+    ],
+    "rows": 2779,
+    "output_sha256": "d10ee676c154adb764120d2c8952f169c8da1c91ac5bd686cf3bddfce80af344"
+  },
+  {
+    "series": "gpu_fix6",
+    "archive_sha256": "29d9f16b7c823f5913ba293d8d88eeb4149cbd916c663117e32f503f91162e8c",
+    "seeds": [
+      961501,
+      961502,
+      961503,
+      961504,
+      961505
+    ],
+    "rows": 30731,
+    "output_sha256": "9792b29a7bc1e9cf4fde127259289c470ec4d93315147d69191bd39eaf6e980a"
+  },
+  {
+    "series": "scale_fix4",
+    "archive_sha256": "b9cd3a783ced646cbb64bf4b6eb74a8d6475696d8fc4d74a7025fbd1190ebc45",
+    "seeds": [
+      961701,
+      961702,
+      961703,
+      961704,
+      961705
+    ],
+    "rows": 6573,
+    "output_sha256": "972a822bea7cf290b65025468891c284893d4a5a797280b3930f1fb265083f3a"
+  }
+]

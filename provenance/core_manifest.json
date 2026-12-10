@@ -1,0 +1,246 @@
+[
+  {
+    "source": "index_hartigan.py",
+    "destination": "index_hartigan.py",
+    "source_sha256": "54250825b57cf8a3ce253a496a7e2ddd0e80394980ba34dac443eb015f28739d",
+    "retained_functions": [
+      "indexed_hartigan_epoch"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "54250825b57cf8a3ce253a496a7e2ddd0e80394980ba34dac443eb015f28739d"
+  },
+  {
+    "source": "rda_sparse.py",
+    "destination": "rda_sparse.py",
+    "source_sha256": "940f4fca828317145f476fcc3452e37783da413ca6e7e97f84a2bb21486f66d2",
+    "retained_functions": [
+      "_stats",
+      "_seed",
+      "_relocate_block",
+      "_nearest",
+      "score",
+      "fit_path"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "940f4fca828317145f476fcc3452e37783da413ca6e7e97f84a2bb21486f66d2"
+  },
+  {
+    "source": "legacy_inverted.py",
+    "destination": "legacy_inverted.py",
+    "source_sha256": "20c3561926a8bbf66914bdeef7c06ba43cef2626efb41c50f5e0c1f168dedfb0",
+    "retained_functions": [
+      "_argmin_bias",
+      "_initialize",
+      "_index_from_sums",
+      "_posting_delta",
+      "_full_scan_epoch",
+      "_indexed_epoch",
+      "make_sparse_data",
+      "make_dense_data",
+      "common_start",
+      "mse_sparse",
+      "benchmark_pair"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "20c3561926a8bbf66914bdeef7c06ba43cef2626efb41c50f5e0c1f168dedfb0"
+  },
+  {
+    "source": "rda_v154_init_shared.py",
+    "destination": "rda_v154_init_shared.py",
+    "source_sha256": "a0c5668046f7807450bf6f6b158dfecf5d827fb67c886da20b6824e0b6dbbd66",
+    "retained_functions": [
+      "indexed_metropolis_block",
+      "_sample_positive_deltas",
+      "_random_partition",
+      "sparse_fit_path",
+      "fit_path",
+      "warmup",
+      "validate_exact_sparse"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "732de5c3a774a87e17e6f401ca6dbd41cffc26c1d8512cafb0a9adf005b9dd17"
+  },
+  {
+    "source": "rda_gpu_phase1.py",
+    "destination": "rda_gpu_phase1.py",
+    "source_sha256": "fdd91ed70ac3d94799d2c7fae7758dd2a0b2e34e7509fd3ad6030864b7f0f05a",
+    "retained_functions": [
+      "certified_no_move_prefix",
+      "GPUParallelPatch"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "fdd91ed70ac3d94799d2c7fae7758dd2a0b2e34e7509fd3ad6030864b7f0f05a"
+  },
+  {
+    "source": "rda_v1603_parallel.py",
+    "destination": "rda_v1603_parallel.py",
+    "source_sha256": "cb704e5b4e3eb946e61e79fb1fbafd70687bd9cf0564069890d68c4ae2263e2f",
+    "retained_functions": [
+      "parallel_index_from_sums",
+      "parallel_candidate_dots",
+      "_first_possible_relocation",
+      "ParallelPatch"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "cb704e5b4e3eb946e61e79fb1fbafd70687bd9cf0564069890d68c4ae2263e2f"
+  },
+  {
+    "source": "deps/CBI_v132_shortLloyd5/fast_select.py",
+    "destination": "fast_select.py",
+    "source_sha256": "d1ed0dee38947e3124b85c9408bdbe41e98edf309c41abed8f967a1ab39e9824",
+    "retained_functions": [
+      "topk_rows",
+      "top2_rows"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "d1ed0dee38947e3124b85c9408bdbe41e98edf309c41abed8f967a1ab39e9824"
+  },
+  {
+    "source": "deps/CBI_v131_shorttime/cbi_v123_kernels.py",
+    "destination": "cbi_v123_kernels.py",
+    "source_sha256": "7020a6d5b6ab591c199b4c25ca3674190881d8ce0fa8f9ba0dbfc8383a53c168",
+    "retained_functions": [
+      "dense_first",
+      "dense_metropolis",
+      "dual_first",
+      "dual_metropolis",
+      "sparse_first",
+      "sparse_metropolis"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "7020a6d5b6ab591c199b4c25ca3674190881d8ce0fa8f9ba0dbfc8383a53c168"
+  },
+  {
+    "source": "deps/CBI_v131_shorttime/cbi_v115_candidates.py",
+    "destination": "cbi_v115_candidates.py",
+    "source_sha256": "c4c29bc1102ab538014adb61016641c9cfcc7440d489989acf7558106e1b8d39",
+    "retained_functions": [
+      "mse",
+      "sums_numba",
+      "sweep",
+      "candidates",
+      "sample_deltas",
+      "metropolis"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "f9b87de4e2021c976566d87253c0ac043217044e5ae783d8eebed7b689c1a4c7"
+  },
+  {
+    "source": "deps/CBI_v132_shortLloyd5/v132_early.py",
+    "destination": "v132_early.py",
+    "source_sha256": "705cf7ea6ce64ad21a181ece97c8b4cfa7bbd4dacf7117b81be205c1851afbf6",
+    "retained_functions": [
+      "fused_stats",
+      "fit"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "d669f83943db68d67aed116339577f5390c69995d0d2db197489eb3f0ee79164"
+  },
+  {
+    "source": "v148_full64.py",
+    "destination": "v148_full64.py",
+    "source_sha256": "88fa79264395f7363b44e253f8fe4d836426769da5066c16d91e2bc8479951df",
+    "retained_functions": [
+      "_topq_float32",
+      "_topq_float64",
+      "fused_stats_two",
+      "_prepare_batched",
+      "fit_path"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "a99883ab0c0e16035b09f7ba240d1aa7153ef4f09f092cf4870531175f61c995"
+  },
+  {
+    "source": "cbi_random_init_v150.py",
+    "destination": "cbi_random_init_v150.py",
+    "source_sha256": "a0eb2012d8343a8f2ee9b20e597e20ddf48a655fb658932b96b17d2b919e2996",
+    "retained_functions": [
+      "prep_one",
+      "patch_one",
+      "make_initials",
+      "run_cbi"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "ad6952a488fa254446b0d9e06bf02c460cfc343039adf6542f17a316b72fe67d"
+  },
+  {
+    "source": "rda_matched_init_v157.py",
+    "destination": "rda_matched_init_v157.py",
+    "source_sha256": "c6edcd18e17e92d85bf5bdfcb58651f9a42fd0504d3457cc230b8bd987ed15d9",
+    "retained_functions": [
+      "shared_centers",
+      "hash_centers",
+      "fit_rda"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "f597a826ecb683aed67dec3c02e740232f1a4ec8eff83416f84e4b2675a97cd9"
+  },
+  {
+    "source": "deps/benchmark_v135.py",
+    "destination": "original_data.py",
+    "source_sha256": "266947769f1c930e0dc00ce3654e549486bca91a079dbec265395351c120449d",
+    "retained_functions": [
+      "make_data"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "575d95a3013282349aec71afeecec29af71785bb5b76dff173760de0293bd7e0"
+  },
+  {
+    "source": "deps/datasets_extended.py",
+    "destination": "datasets_extended.py",
+    "source_sha256": "7c8700bf2055b8d6a677434e257d84ca56bf327b44dc13e78c83011fe0a14bf9",
+    "retained_functions": [
+      "_fixed_float32",
+      "_gauss",
+      "_digits",
+      "_mnist",
+      "_covtype",
+      "_news",
+      "make_data",
+      "connect_original"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "9e16c4ef97000ebb654703e01f0a6639c9dce48e3687041350793a60d12b9cd0",
+    "namespace_note": "Only an internal import path remapped after AST comparison."
+  },
+  {
+    "source": "journal_data.py",
+    "destination": "journal_data.py",
+    "source_sha256": "d0e4ce4f1bf0d2f746804f29386ec9a620d28b08d9e3ef6e5e61fa488e54391e",
+    "retained_functions": [
+      "category",
+      "make_data",
+      "sha_array",
+      "manifest_entry",
+      "prefetch_real"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "4756c2650e602d8f7385c7d325366fb89af7aa4aea9f5c30673fb3334defb4b3",
+    "namespace_note": "Connect original generator without importing the historical experiment runner."
+  },
+  {
+    "source": "rda_datasets.py",
+    "destination": "rda_datasets.py",
+    "source_sha256": "31f7556d3980c3c25403a551cb2a13c4d1d6eb3f3123c5df573f64ca349fa96d",
+    "retained_functions": [
+      "_sparse_mixture",
+      "_topical",
+      "_news",
+      "_rcv",
+      "make_data",
+      "sha_data"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "b24ac65089e17bf014f7550e0c9f86fe34a3981fde83d85a82e8b0f312dfd30a"
+  },
+  {
+    "source": "gpu_p2_cap_search.py",
+    "destination": "gpu_p2_cap_search.py",
+    "source_sha256": "df7dce0505153ad1616814f97772ea7865d52c7894d1895502304dd603f9c954",
+    "retained_functions": [
+      "search_caps"
+    ],
+    "function_ast_verified": true,
+    "packaged_sha256": "df7dce0505153ad1616814f97772ea7865d52c7894d1895502304dd603f9c954"
+  }
+]

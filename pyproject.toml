@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "rda-means"
+version = "0.4.0rc1"
+description = "Time-budgeted relocation clustering with delta updates and annealing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn", "numba", "threadpoolctl"]
+[project.optional-dependencies]
+test = ["pytest"]
+benchmark = ["pandas", "matplotlib"]
+[tool.setuptools.packages.find]
+where = ["src"]

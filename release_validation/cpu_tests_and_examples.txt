@@ -1,0 +1,10 @@
+0.4.0rc1 [installed wheel]/rda_means/__init__.py
+.........................                                                [100%]
+25 passed in 10.47s
+EXAMPLE: examples/01_dense.py
+Dense: (16, 64) MSE: 2.176106485308405 ms: 998.1291730000521
+Predictions: [11 10  0  5 13]
+EXAMPLE: examples/02_csr.py
+CSR: (8, 64) MSE: 1.7178653118791147 ms: 3.005814999994527
+EXAMPLE: examples/03_indexed_cpu.py
+CSR indexed CPU: 1.7178653118791147 3.477589999988595 {'parallel_index_calls': 1001, 'parallel_batch_calls': 2006, 'parallel_candidate_rows': 401200, 'prefetch_skipped_rows': 1651, 'serial_fallback_rows': 399549, 'index_parallel_ms': 7.7409269994745955, 'candidate_parallel_ms': 40.495392998423085, 'index_unique_worker_ids': [0, 1], 'candidate_unique_worker_ids': [0, 1]}

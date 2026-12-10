@@ -1,0 +1,24 @@
+{
+  "version": "0.4.0rc1",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "numba": "0.65.1",
+    "threadpoolctl": "3.6.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "pytest": "9.0.2"
+  },
+  "wheel": "rda_means-0.4.0rc1-py3-none-any.whl",
+  "wheel_sha256": "f9c5bdbdbebddcb643d308c7f0721c02584b54aa0230c09042c452a2a733d822",
+  "tests_passed": 25,
+  "cpu_examples_passed": 3,
+  "gpu_example": "not run",
+  "installation": "Local wheel build/install with existing dependencies (no network; not a fresh dependency resolution)",
+  "notebook_code_cells_compiled": 11,
+  "plot_pngs": 26,
+  "github_actions": "configured, not run",
+  "colab_rc1": "not run"
+}
