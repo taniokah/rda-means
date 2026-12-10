@@ -1,0 +1,29 @@
+name: CPU wheel and functional checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      NUMBA_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install build
+      - run: python -m build --wheel
+      - run: python -m pip install dist/*.whl pytest pandas matplotlib
+      - run: python -c "import rda_means; assert rda_means.__version__ == '0.4.0rc1'; print(rda_means.__file__)"
+      - run: python -m pytest -q tests
+      - run: python examples/01_dense.py
