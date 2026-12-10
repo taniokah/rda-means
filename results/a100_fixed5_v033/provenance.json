@@ -1,0 +1,18 @@
+{
+  "source_version": "0.3.3.dev0",
+  "source_archive": "rda_v033_confirm_NVIDIA_A100_SXM4_40GB_b32ae337985d63bd_v033_1796859041054008393_RESULTS_EXPORT.zip",
+  "source_archive_sha256": "f4e7c6c2a3714eb034af73f5cd3f9207ce215bd691fa66eff9354b469660bfb5",
+  "original_contract_file_sha256": "426df307c7705a4451bf28da0aae59c60f075963dfcb16758b48d6d0f188615b",
+  "source_contract_files_verified": 83,
+  "source_zip_entries": 9600,
+  "source_zip_crc_ok": true,
+  "redactions": [
+    "cache path in copied contract",
+    "Series B error text if present"
+  ],
+  "author_report": "Prior checkpoints were backed up before a clean rerun. The final invocation records some reused workers; origin of each reused checkpoint is not independently established.",
+  "not_a_resume_directory": true,
+  "commit_markers_verified": 740,
+  "commit_files_sha256_verified": 1990,
+  "trial_payloads_sha256_verified": 6684
+}
