@@ -1,8 +1,10 @@
-# RDA-means — v0.4.0 release candidate 1
+# RDA-means
+
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
-**Review candidate only. Public distribution and licensing have not been approved.** The software is version `0.4.0rc1` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
+**Release candidate.** The software is version `0.4.0rc1` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
 
 ## Install locally
 
@@ -31,7 +33,7 @@ print(model.labels_, model.cluster_centers_.shape, model.mse_, model.time_ms_)
 
 1. Open `notebooks/RDA_means_Unified_Benchmark_Colab_v040rc1.ipynb` in Google Colab.
 2. Select a T4, L4 or A100 GPU runtime, or CPU for CPU-only testing. Leave the first settings cell unchanged. Default `MODE=demo`, `DEVICE=auto`, `THREADS=auto`.
-3. Run cells in order, upload `RDA-means-v0.4.0-rc1.zip` when prompted, and authorize Drive if you want persistent storage (default on). Set `USE_DRIVE=False` for local runtime storage instead. `REPO_URL` can be used after a repository is approved and hosted. The notebook checks the exact source version.
+3. Run cells in order, upload `RDA-means-v0.4.0-rc1.zip` when prompted, and authorize Drive if you want persistent storage (default on). Set `USE_DRIVE=False` for local runtime storage instead. `REPO_URL` can be used with a hosted repository containing this exact version. The notebook checks the exact source version.
 4. Results, graphs and logs are written to `MyDrive/RDA-means-benchmark/exports/`. Automatic browser download is off. A new version produces a separate run contract. Use the original source version and environment to resume older runs.
 
 | Mode | Cases | Seeds | Time budgets |
@@ -51,9 +53,16 @@ The supplied A100-SXM4-40GB benchmark export covers four representative datasets
 
 See [benchmark protocol](docs/BENCHMARK.md) for commands, exact timing, adaptive search, cap limits and unsupported conditions. [Release validation](release_validation/) records tests performed for this RC. Full 30-case fixed-five RC validation, adaptive-vs-legacy MSE equivalence, GPU watchdog restart and live GitHub CI remain unverified. No universal accuracy or speed superiority is claimed.
 
-## Licensing and citation
+### Representative benchmark figures
 
-Historical patent attribution and the original applicant, JustSystems Corporation, are documented in [NOTICE.md](NOTICE.md). The author reported no ownership concerns other than previously published patent matters on 2026-12-10; formal patent-status/claim review and exact license approval remain pending.
+Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run. Coverage and protocol limitations are documented alongside the results.
 
+| Dense Gaussian | Synthetic CSR |
+| --- | --- |
+| ![Gaussian benchmark](results/a100_fixed5_v033/plots/kmeanspp/03_gauss_n5000_d96_k64_mse.png) | ![CSR benchmark](results/a100_fixed5_v033/plots/kmeanspp/05_csr_n4000_d512_k16_p01_mse.png) |
 
-The package is not yet authorized for public distribution. `docs/LICENSE_MIT.draft` and `docs/CITATION.cff.draft` are proposals, not an effective license or approved citation. Confirm the code's ownership (including inherited research code), institutional/employer rights, third-party dependencies and data terms, author list, and repository URL before moving the approved files to the repository root. No DOI is invented. No repository has been created or pushed.
+## License and citation
+
+Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). No DOI is assigned in this package.
+
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0rc1. Research software, 2026.

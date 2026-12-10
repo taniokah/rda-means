@@ -1,0 +1,9 @@
+Local wheel and CPU checks for documentation update, 2026-12-10
+
+.........................                                                [100%]
+25 passed in 14.04s
+
+Dense: (16, 64) MSE: 2.176106485308405 ms: 998.8045420000162
+Predictions: [11 10  0  5 13]
+CSR: (8, 64) MSE: 1.7178653118791147 ms: 3.5401129998717806
+CSR indexed CPU: 1.7178653118791147 3.7128129999928206 {'parallel_index_calls': 1001, 'parallel_batch_calls': 2006, 'parallel_candidate_rows': 401200, 'prefetch_skipped_rows': 1651, 'serial_fallback_rows': 399549, 'index_parallel_ms': 5.493244001627318, 'candidate_parallel_ms': 26.850336996631086, 'index_unique_worker_ids': [0, 1], 'candidate_unique_worker_ids': [0, 1]}

@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.4.0rc1 — candidate, not publicly released
+## 0.4.0rc1 — release candidate
 - Freeze v0.3.3 core (all 21 non-version package Python files identical) and benchmark learning/search policies.
 - Default Colab Demo, version check, distinct run name/environment, full-dataset visualization by default.
 - Local installation documentation and executable dense/CSR/indexed/CUDA examples.
 - Curated v0.3.3 A100 four-case fixed-five result tables and plots; both initializations, Series B separate.
-- Draft licensing/citation, dependency inventory and CI wheel test workflow. Rights and hosted CI pending.
+- Root MIT license and software citation, bilingual README, dependency inventory and CI wheel test workflow.
+- Documentation and packaging metadata update only; package/benchmark source, notebook and historical results unchanged.
 
 ## 0.3.3.dev0
 - Timing-only adaptive cap search, per-trial checkpoint and watchdog; retain legacy policy.

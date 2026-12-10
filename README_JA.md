@@ -1,6 +1,8 @@
-# RDA-means v0.4.0 RC1 — 公開候補版
+# RDA-means — 日本語
 
-Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**公開承認前の候補版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0rc1` です。
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
+
+Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**リリース候補版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0rc1` です。
 
 [英語README](README.md) · [API](docs/API.md) · [比較実験仕様](docs/BENCHMARK.md) · [公開チェックリスト](docs/RELEASE_CHECKLIST.md)
 
@@ -48,9 +50,16 @@ Demoは限定cap探索による参考比較。Confirm/Scaleの全条件は長時
 
 [実測CSV・全4データセット×両初期化の再描画](results/a100_fixed5_v033/README.md)を収録しています。Series Bは別プロトコルで分離しています。学習ソースに関する83ファイルの旧実験契約ハッシュはv0.3.3ソースと一致。RC1ではバージョン、RUN_ID接頭辞、可視化初期値のみを変更しました。全30データセット・固定5シード、旧探索との精度同等性、GPU実機での監視打切り後の自動再開、RC1のColab実機、GitHub CIは未検証です。
 
+### 代表的な比較グラフ
+
+Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基づく図です。実行可能性と評価上の制約は実験結果のREADMEを参照してください。
+
+| Dense Gaussian | Synthetic CSR |
+| --- | --- |
+| ![Gaussian benchmark](results/a100_fixed5_v033/plots/kmeanspp/03_gauss_n5000_d96_k64_mse.png) | ![CSR benchmark](results/a100_fixed5_v033/plots/kmeanspp/05_csr_n4000_d512_k16_p01_mse.png) |
+
 ## ライセンス・引用
 
-過去の公開特許の発明者と原出願人（株式会社ジャストシステム）は [NOTICE.md](NOTICE.md) に記載しました。2026年12月10日に著者から公開済み特許以外の権利関係に問題はないとの申告がありました。特許の正式な経過・請求項とライセンスの最終承認は未確認です。
+オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。未確定のDOIは記載していません。
 
-
-MIT候補文書とCITATION.cff草案は `docs/` にあります。旧ConceptBase由来コード、所属機関・旧勤務先の権利、外部ライブラリとデータの利用条件を確認し、権利者・著者・URLを承認するまでは公開しません。GitHubへのアップロードやPyPI公開は未実施です。
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0rc1. Research software, 2026.

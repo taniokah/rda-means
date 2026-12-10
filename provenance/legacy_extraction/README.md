@@ -1,4 +1,6 @@
-# RDA-means: release preparation (internal draft)
+# RDA-means: historical release preparation record
+
+> This historical record describes the original extraction scaffold, not the licensing or release status of the current repository.
 
 Relocation with Delta Updates and Annealing (RDA-means).
 

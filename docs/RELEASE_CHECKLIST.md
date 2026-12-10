@@ -1,14 +1,13 @@
 # Release gates / 公開前確認
 
 - [x] Baseline v0.3.3 code compared to A100 contract (83 files).
-- [x] RC source integrity checked; 21 non-version package files unchanged; benchmark policies frozen.
+- [x] RC source integrity checked; benchmark policies frozen.
 - [x] Four-case fixed-five benchmark export from v0.3.3, audited and replotted.
-- [x] Record author statement (2026-12-10): no ownership concerns identified apart from previously published patent matters; original applicant attribution documented in `NOTICE.md`.
-- [ ] Verify official patent status and relevant claims as needed; approve exact copyright holder statement, scope and MIT license. MIT draft is not a granted license.
-- [ ] Verify exact third-party terms, including Faiss/e-means, sparsekmeans, Flash-KMeans, cuML/CuPy, R and IBM Hartigan, and data terms. Do not redistribute third-party binaries/datasets.
-- [ ] Confirm authors, order, affiliations, repository URL and approved citation. Rename draft citation to root CITATION.cff only after approval.
-- [ ] Fresh Colab RC1 default Demo on T4 (or other supported runtime). Verify source version, complete marker, plots, export.
-- [ ] Private GitHub repository and actual CPU CI run; review all files and results before visibility changes. CI configuration alone is not a passing hosted run.
-- [ ] Tag public version after approval; optional PyPI publication is separate.
+- [x] Root MIT license and software citation prepared; bilingual documentation updated.
+- [ ] Maintainer confirms copyright holder and permission to license original code and associated documentation, and reviews external dependency and dataset terms. Do not redistribute third-party binaries/datasets.
+- [ ] Confirm citation metadata; add repository URL once verified and DOI after assignment.
+- [ ] Verify default Colab Demo for this revision on a supported runtime.
+- [ ] Verify hosted GitHub CPU CI for this revision and review all files before visibility changes.
+- [ ] Publish the release candidate or tag a stable version after updating version-sensitive metadata and revalidating; optional PyPI and Zenodo publication are separate.
 
-Not release blockers if documented: all 21+9 fixed-five RC runs; adaptive vs legacy MSE equivalence; live GPU watchdog restart; portability beyond tested environments. Series B remains a distinct timing and initialization protocol. Never merge Series A and B. No repository URL, DOI or granted license is assumed. No prior logs with user machine paths or historical development validation logs are shipped in this candidate; retain those privately for provenance.
+Full 21+9 fixed-five RC runs, adaptive vs legacy MSE equivalence, live GPU watchdog restart and portability beyond tested environments remain outside the demonstrated validation scope. Series B remains distinct in timing and initialization. Never merge Series A and B. No DOI or repository URL is assumed. Historical logs and original archives remain separately retained for provenance.
