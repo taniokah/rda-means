@@ -2,7 +2,7 @@
 
 ## Unified benchmark (Linux/Colab)
 
-Use `notebooks/RDA_means_Unified_Benchmark_Colab_v040rc1.ipynb` or the CLI below. Run commands from the repository root, in a dedicated environment. GPU setup requires a CUDA-compatible torch/CuPy/cuML runtime (T4 and L4 are smoke-tested in prior versions; G4 is the research reference); the setup script preserves it and installs isolated official Faiss/e-means and Flash-KMeans. R and IBM use Rscript and a separate Python 3.10 environment. Do not install competing Faiss wheels into the same environment.
+Use `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` or the CLI below. Run commands from the repository root, in a dedicated environment. GPU setup requires a CUDA-compatible torch/CuPy/cuML runtime (T4 and L4 are smoke-tested in prior versions; G4 is the research reference); the setup script preserves it and installs isolated official Faiss/e-means and Flash-KMeans. R and IBM use Rscript and a separate Python 3.10 environment. Do not install competing Faiss wheels into the same environment.
 
 ```bash
 # Full GPU + CPU + external baseline setup:

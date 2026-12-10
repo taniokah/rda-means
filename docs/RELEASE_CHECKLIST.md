@@ -8,6 +8,8 @@
 - [ ] Confirm citation metadata; add repository URL once verified and DOI after assignment.
 - [ ] Verify default Colab Demo for this revision on a supported runtime.
 - [ ] Verify hosted GitHub CPU CI for this revision and review all files before visibility changes.
-- [ ] Publish the release candidate or tag a stable version after updating version-sensitive metadata and revalidating; optional PyPI and Zenodo publication are separate.
+- [x] Synchronize stable 0.4.0 version-sensitive metadata, CI and notebook.
+- [ ] Confirm the stable hosted CI and live Colab Demo before tagging v0.4.0; optional PyPI and Zenodo publication are separate.
+- [ ] Confirm permission for any GitHub-style cat artwork or remove it before public distribution.
 
 Full 21+9 fixed-five RC runs, adaptive vs legacy MSE equivalence, live GPU watchdog restart and portability beyond tested environments remain outside the demonstrated validation scope. Series B remains distinct in timing and initialization. Never merge Series A and B. No DOI or repository URL is assumed. Historical logs and original archives remain separately retained for provenance.

@@ -21,4 +21,4 @@ def run_name(contract):
     gpu=contract.get('gpu'); name=gpu.split(',')[0] if gpu else 'CPU'
     name=re.sub(r'[^A-Za-z0-9]+','_',name).strip('_')[:60] or 'GPU'
     digest=hashlib.sha256(json.dumps(contract,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    return f"rda_v040rc1_{contract['mode']}_{name}_{digest[:16]}"
+    return f"rda_v040_{contract['mode']}_{name}_{digest[:16]}"
