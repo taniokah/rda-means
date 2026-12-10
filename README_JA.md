@@ -1,12 +1,8 @@
 # RDA-means — 日本語
 
-<p align="center">
-  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
-</p>
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
-
-Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**リリース候補版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0rc1` です。
+Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**正式版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0` です。
 
 [英語README](README.md) · [API](docs/API.md) · [比較実験仕様](docs/BENCHMARK.md) · [公開チェックリスト](docs/RELEASE_CHECKLIST.md)
 
@@ -32,9 +28,9 @@ print(m.labels_, m.cluster_centers_.shape, m.mse_, m.time_ms_)
 
 ## Colabの実行方法
 
-1. `notebooks/RDA_means_Unified_Benchmark_Colab_v040rc1.ipynb` を開き、T4等のGPUランタイム（CPUのみも可）を選びます。
+1. `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` を開き、T4等のGPUランタイム（CPUのみも可）を選びます。
 2. 初期設定は `MODE="demo"`、`DEVICE="auto"`、`THREADS="auto"`。設定を変更せず上から実行します。
-3. セル2で `RDA-means-v0.4.0-rc1.zip` をアップロードします。ソースのバージョンは自動照合します。Drive利用時はマウントを許可します。
+3. セル2で `RDA-means-v0.4.0.zip` をアップロードします。ソースのバージョンは自動照合します。Drive利用時はマウントを許可します。
 4. 結果ZIPは `MyDrive/RDA-means-benchmark/exports/` に保存されます。自動ダウンロードは無効です。Driveを使わない場合のみ `USE_DRIVE=False` としてください。
 
 | モード | データ数 | seed数 | 時間予算 |
@@ -66,4 +62,4 @@ Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基
 
 オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。未確定のDOIは記載していません。
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0rc1. Research software, 2026.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026.

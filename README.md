@@ -1,14 +1,10 @@
 # RDA-means
 
-<p align="center">
-  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
-</p>
-
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0rc1](https://img.shields.io/badge/version-0.4.0rc1-orange.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
-**Release candidate.** The software is version `0.4.0rc1` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
+**Stable version.** The software is version `0.4.0` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
 
 ## Install locally
 
@@ -35,9 +31,9 @@ print(model.labels_, model.cluster_centers_.shape, model.mse_, model.time_ms_)
 
 ## Colab: run the demo
 
-1. Open `notebooks/RDA_means_Unified_Benchmark_Colab_v040rc1.ipynb` in Google Colab.
+1. Open `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` in Google Colab.
 2. Select a T4, L4 or A100 GPU runtime, or CPU for CPU-only testing. Leave the first settings cell unchanged. Default `MODE=demo`, `DEVICE=auto`, `THREADS=auto`.
-3. Run cells in order, upload `RDA-means-v0.4.0-rc1.zip` when prompted, and authorize Drive if you want persistent storage (default on). Set `USE_DRIVE=False` for local runtime storage instead. `REPO_URL` can be used with a hosted repository containing this exact version. The notebook checks the exact source version.
+3. Run cells in order, upload `RDA-means-v0.4.0.zip` when prompted, and authorize Drive if you want persistent storage (default on). Set `USE_DRIVE=False` for local runtime storage instead. `REPO_URL` can be used with a hosted repository containing this exact version. The notebook checks the exact source version.
 4. Results, graphs and logs are written to `MyDrive/RDA-means-benchmark/exports/`. Automatic browser download is off. A new version produces a separate run contract. Use the original source version and environment to resume older runs.
 
 | Mode | Cases | Seeds | Time budgets |
@@ -69,4 +65,4 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). No DOI is assigned in this package.
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0rc1. Research software, 2026.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026.

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "rda-means"
-version = "0.4.0rc1"
+version = "0.4.0"
 description = "Time-budgeted relocation clustering with delta updates and annealing"
 readme = "README.md"
 license = "MIT"

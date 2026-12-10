@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — stable release preparation
+- Promote the RC1 package version to 0.4.0; synchronize CI, citation, documentation, and Colab source version.
+- Use a separate run-name prefix for the stable benchmark; retain historical RC1 evidence.
+- No learning-kernel or benchmark search-policy changes. Stable hosted CI and live Colab checks remain release gates.
+
 ## 0.4.0rc1 — release candidate
 - Freeze v0.3.3 core (all 21 non-version package Python files identical) and benchmark learning/search policies.
 - Default Colab Demo, version check, distinct run name/environment, full-dataset visualization by default.
