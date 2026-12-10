@@ -1,5 +1,9 @@
 # RDA-means — 日本語
 
+<p align="center">
+  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+</p>
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg)
 
 Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**正式版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0` です。
@@ -8,9 +12,11 @@ Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼�
 
 ## インストール
 
-展開したソースのルートで実行します。Python 3.10以上。比較実験の対象環境はLinux/Colabです。PyPIへの公開はまだ行っていません。
+GitHubから取得したソースのルートで実行します。Python 3.10以上。比較実験の対象環境はLinux/Colabです。PyPIへの公開はまだ行っていません。
 
 ```bash
+git clone https://github.com/taniokah/rda-means.git
+cd rda-means
 python -m pip install .
 python examples/01_dense.py
 ```
@@ -28,9 +34,11 @@ print(m.labels_, m.cluster_centers_.shape, m.mse_, m.time_ms_)
 
 ## Colabの実行方法
 
-1. `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` を開き、T4等のGPUランタイム（CPUのみも可）を選びます。
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb)
+
+1. 上の Open in Colab ボタンからNotebookを開き、T4等のGPUランタイム（CPUのみも可）を選びます。
 2. 初期設定は `MODE="demo"`、`DEVICE="auto"`、`THREADS="auto"`。設定を変更せず上から実行します。
-3. セル2で `RDA-means-v0.4.0.zip` をアップロードします。ソースのバージョンは自動照合します。Drive利用時はマウントを許可します。
+3. セル2でGitHubから自動取得します。ZIPのアップロードは不要です。`REPO_REF="auto"` は正式タグ `v0.4.0` を優先し、タグ作成前は `main` を取得します。手動ZIP方式は `REPO_URL=""` に設定します。ソースのバージョンは自動照合します。Drive利用時はマウントを許可します。
 4. 結果ZIPは `MyDrive/RDA-means-benchmark/exports/` に保存されます。自動ダウンロードは無効です。Driveを使わない場合のみ `USE_DRIVE=False` としてください。
 
 | モード | データ数 | seed数 | 時間予算 |
@@ -48,7 +56,7 @@ Demoは限定cap探索による参考比較。Confirm/Scaleの全条件は長時
 
 代表4データセット、固定5シード961501〜961505、2初期化、37構成。Series Aは740/740ジョブ、59,388生レコード、6,995採用レコード、共通入力40/40です。全21データセットではなくConfirmの部分集合です。今回のRC1の新規GPU実測ではありません。
 
-[実測CSV・全4データセット×両初期化の再描画](results/a100_fixed5_v033/README.md)を収録しています。Series Bは別プロトコルで分離しています。学習ソースに関する83ファイルの旧実験契約ハッシュはv0.3.3ソースと一致。RC1ではバージョン、RUN_ID接頭辞、可視化初期値のみを変更しました。全30データセット・固定5シード、旧探索との精度同等性、GPU実機での監視打切り後の自動再開、RC1のColab実機、GitHub CIは未検証です。
+[実測CSV・全4データセット×両初期化の再描画](results/a100_fixed5_v033/README.md)を収録しています。Series Bは別プロトコルで分離しています。学習ソースに関する83ファイルの旧実験契約ハッシュはv0.3.3ソースと一致。RC1ではバージョン、RUN_ID接頭辞、可視化初期値のみを変更しました。全30データセット・固定5シード、旧探索との精度同等性、GPU実機での監視打切り後の自動再開、RC1の全条件検証は未完了です。v0.4.0のGitHub CPU CIとZIP方式のColab T4 Demoは成功しています。GitHub自動取得方式のColab実機検証は別途必要です。
 
 ### 代表的な比較グラフ
 

@@ -1,5 +1,9 @@
 # RDA-means
 
+<p align="center">
+  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+</p>
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
@@ -8,9 +12,11 @@ Relocation with Delta Updates and Annealing: time-budgeted k-means-type clusteri
 
 ## Install locally
 
-Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from the extracted repository (NumPy, SciPy, scikit-learn, Numba and threadpoolctl are required):
+Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from the cloned repository (NumPy, SciPy, scikit-learn, Numba and threadpoolctl are required):
 
 ```bash
+git clone https://github.com/taniokah/rda-means.git
+cd rda-means
 python -m pip install .
 python examples/01_dense.py
 ```
@@ -31,9 +37,11 @@ print(model.labels_, model.cluster_centers_.shape, model.mse_, model.time_ms_)
 
 ## Colab: run the demo
 
-1. Open `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` in Google Colab.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb)
+
+1. Open the notebook using the Open in Colab button above.
 2. Select a T4, L4 or A100 GPU runtime, or CPU for CPU-only testing. Leave the first settings cell unchanged. Default `MODE=demo`, `DEVICE=auto`, `THREADS=auto`.
-3. Run cells in order, upload `RDA-means-v0.4.0.zip` when prompted, and authorize Drive if you want persistent storage (default on). Set `USE_DRIVE=False` for local runtime storage instead. `REPO_URL` can be used with a hosted repository containing this exact version. The notebook checks the exact source version.
+3. Run cells in order. The notebook clones the public GitHub repository automatically; no ZIP upload is required. `REPO_REF="auto"` prefers the `v0.4.0` tag and uses `main` before that tag exists. Set `REPO_URL=""` for manual ZIP upload. The exact source version is checked. Authorize Drive for persistent storage (default on), or set `USE_DRIVE=False` for local runtime storage.
 4. Results, graphs and logs are written to `MyDrive/RDA-means-benchmark/exports/`. Automatic browser download is off. A new version produces a separate run contract. Use the original source version and environment to resume older runs.
 
 | Mode | Cases | Seeds | Time budgets |
@@ -51,7 +59,7 @@ Demo is a limited-cap-grid illustration, not an optimized-method ranking. Confir
 
 The supplied A100-SXM4-40GB benchmark export covers four representative datasets, five fixed seeds (961501–961505), random and k-means++ initialization, 37 configurations, and seven time budgets. It is a **Confirm subset**, not the full 21-case Confirm run. 740/740 Series A jobs completed, 59,388 raw rows and 6,995 selected fits; all 40 input groups passed. Both initializations have complete plots for all four datasets in [results/a100_fixed5_v033](results/a100_fixed5_v033/README.md). These are v0.3.3 measurements, not new RC1 hardware measurements. The original contract's 83 source hashes match the baseline archive; only version metadata, run-name prefix and visualization default differ in RC1's Python/R source. Series B is separate. No cross-dataset averaging is used in the release plots.
 
-See [benchmark protocol](docs/BENCHMARK.md) for commands, exact timing, adaptive search, cap limits and unsupported conditions. [Release validation](release_validation/) records tests performed for this RC. Full 30-case fixed-five RC validation, adaptive-vs-legacy MSE equivalence, GPU watchdog restart and live GitHub CI remain unverified. No universal accuracy or speed superiority is claimed.
+See [benchmark protocol](docs/BENCHMARK.md) for commands, exact timing, adaptive search, cap limits and unsupported conditions. [Release validation](release_validation/) records tests performed for this RC. Full 30-case fixed-five RC validation, adaptive-vs-legacy MSE equivalence, GPU watchdog restart remain unverified. The v0.4.0 GitHub CPU CI and ZIP-based Colab T4 demo passed; the new GitHub-based Colab entry point still requires a live test. No universal accuracy or speed superiority is claimed.
 
 ### Representative benchmark figures
 
