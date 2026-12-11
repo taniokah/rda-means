@@ -4,6 +4,8 @@ title: "RDA-means: Relocation with Delta Updates and Annealing"
 type: software
 version: "0.4.0"
 license: MIT
+doi: 10.5281/zenodo.25108293
+repository-code: https://github.com/taniokah/rda-means
 authors:
   - family-names: Tanioka
     given-names: Hiroki

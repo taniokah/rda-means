@@ -56,7 +56,7 @@ Demoは限定cap探索による参考比較。Confirm/Scaleの全条件は長時
 
 代表4データセット、固定5シード961501〜961505、2初期化、37構成。Series Aは740/740ジョブ、59,388生レコード、6,995採用レコード、共通入力40/40です。全21データセットではなくConfirmの部分集合です。今回のRC1の新規GPU実測ではありません。
 
-[実測CSV・全4データセット×両初期化の再描画](results/a100_fixed5_v033/README.md)を収録しています。Series Bは別プロトコルで分離しています。学習ソースに関する83ファイルの旧実験契約ハッシュはv0.3.3ソースと一致。RC1ではバージョン、RUN_ID接頭辞、可視化初期値のみを変更しました。全30データセット・固定5シード、旧探索との精度同等性、GPU実機での監視打切り後の自動再開、RC1の全条件検証は未完了です。v0.4.0のGitHub CPU CIとZIP方式のColab T4 Demoは成功しています。GitHub自動取得方式のColab実機検証は別途必要です。
+[実測CSV・全4データセット×両初期化の再描画](results/a100_fixed5_v033/README.md)を収録しています。Series Bは別プロトコルで分離しています。学習ソースに関する83ファイルの旧実験契約ハッシュはv0.3.3ソースと一致。RC1ではバージョン、RUN_ID接頭辞、可視化初期値のみを変更しました。全30データセット・固定5シード、旧探索との精度同等性、GPU実機での監視打切り後の自動再開、RC1の全条件検証は未完了です。v0.4.0のGitHub CPU CIとZIP方式のColab T4 Demoは成功しています。GitHub自動取得もColab実機で確認済みです（commit `b0ab8409e47512b5b17e5d22ec99b9a159737531`）。
 
 ### 代表的な比較グラフ
 
@@ -68,6 +68,6 @@ Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基
 
 ## ライセンス・引用
 
-オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。未確定のDOIは記載していません。
+オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。v0.4.0はZenodoに登録されています。[バージョン固有DOI](https://doi.org/10.5281/zenodo.25108293)・[全バージョン共通DOI](https://doi.org/10.5281/zenodo.25108292)。
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.

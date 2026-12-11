@@ -59,7 +59,7 @@ Demo is a limited-cap-grid illustration, not an optimized-method ranking. Confir
 
 The supplied A100-SXM4-40GB benchmark export covers four representative datasets, five fixed seeds (961501–961505), random and k-means++ initialization, 37 configurations, and seven time budgets. It is a **Confirm subset**, not the full 21-case Confirm run. 740/740 Series A jobs completed, 59,388 raw rows and 6,995 selected fits; all 40 input groups passed. Both initializations have complete plots for all four datasets in [results/a100_fixed5_v033](results/a100_fixed5_v033/README.md). These are v0.3.3 measurements, not new RC1 hardware measurements. The original contract's 83 source hashes match the baseline archive; only version metadata, run-name prefix and visualization default differ in RC1's Python/R source. Series B is separate. No cross-dataset averaging is used in the release plots.
 
-See [benchmark protocol](docs/BENCHMARK.md) for commands, exact timing, adaptive search, cap limits and unsupported conditions. [Release validation](release_validation/) records tests performed for this RC. Full 30-case fixed-five RC validation, adaptive-vs-legacy MSE equivalence, GPU watchdog restart remain unverified. The v0.4.0 GitHub CPU CI and ZIP-based Colab T4 demo passed; the new GitHub-based Colab entry point still requires a live test. No universal accuracy or speed superiority is claimed.
+See [benchmark protocol](docs/BENCHMARK.md) for commands, exact timing, adaptive search, cap limits and unsupported conditions. [Release validation](release_validation/) records tests performed for this RC. Full 30-case fixed-five RC validation, adaptive-vs-legacy MSE equivalence, GPU watchdog restart remain unverified. The v0.4.0 GitHub CPU CI and ZIP-based Colab T4 demo passed; GitHub-based source retrieval was also verified in Colab at commit `b0ab8409e47512b5b17e5d22ec99b9a159737531`. No universal accuracy or speed superiority is claimed.
 
 ### Representative benchmark figures
 
@@ -71,6 +71,6 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 ## License and citation
 
-Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). No DOI is assigned in this package.
+Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.
