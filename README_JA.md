@@ -1,6 +1,6 @@
 # RDA-means — 日本語
 
-[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md)
 
 <p align="center">
   <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
@@ -19,14 +19,8 @@ Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
-| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 手書き数字を使ってクラスタリングを学びましょう。クラスタ重心の可視化、クラスタ数の変更、評価、Lloyd・Elkan・MiniBatchKMeans・任意の公式e-meansとの比較を体験できます。任意のCPU・GPU比較編では、既存のv0.4.0比較実験環境を使って密行列・疎行列に対する追加の手法を比較します。基本編はCPUとPyPIだけで実行でき、ZIPやGoogle Driveは不要です。追加の比較編は初期値OFFです。
-
-<a id="other-languages"></a>
-### その他の言語
-
-READMEはブラウザのページ翻訳機能（例：[Chromeの翻訳機能](https://support.google.com/chrome/answer/173424?hl=ja)）で任意の対応言語に翻訳できます。Colabで学習する場合は上の **Other languages** から翻訳用Notebookを開き、翻訳先の言語を指定し、翻訳を明示的に有効にしてください。外部サービス（サードパーティーの `deep-translator` を通じたGoogle翻訳）に送信するのは公開済みの説明用Markdownだけで、コード、データ、実験結果は翻訳に送信しません。ネット接続が必要で、サービスが利用できない場合や訳されない箇所もあります。機械翻訳の内容は確認してから利用してください。コード、設定名、CSV列名、技術的な出力は全言語共通です。英語・日本語・中国語（簡体字）版には翻訳サービスは不要です。
 
 ## インストール
 

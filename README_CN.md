@@ -1,6 +1,6 @@
 # RDA-means — 简体中文
 
-[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md)
 
 <p align="center">
   <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
@@ -19,15 +19,8 @@ Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
-| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 以手写数字为例，学习簇中心可视化、改变簇的数量和聚类评价，并与 Lloyd、Elkan、MiniBatchKMeans 及可选的官方 e-means 比较。可选的 CPU 和 GPU 比较篇使用 v0.4.0 现有基准测试，在稠密和稀疏数据上比较其他方法。基础篇仅需 CPU 和 PyPI，无需 ZIP 或 Google Drive。附加比较默认关闭。
-
-<a id="other-languages"></a>
-### 其他语言
-
-可通过浏览器的网页翻译功能（例如 [Chrome 翻译](https://support.google.com/chrome/answer/173424?hl=zh-Hans)）阅读其他语言的 README。若要在 Colab 中学习，可打开上面的 **Other languages** Notebook，选择目标语言并明确启用翻译。该工具通过第三方 `deep-translator` 库将公开的 Markdown 说明文本发送给外部 Google 翻译服务，不发送代码、数据集或实验结果用于翻译。需要网络连接；服务可能不可用，部分文本可能保留原文。请核对机器翻译后再使用。各语言版本共用代码、参数名称、CSV 列名和技术输出。英文、日文和简体中文版本无需翻译服务。
-
 
 ## 本地安装
 
