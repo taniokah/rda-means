@@ -10,6 +10,12 @@ Relocation with Delta Updates and Annealing: time-budgeted k-means-type clusteri
 
 **Stable version.** The software is version `0.4.0` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
 
+## Quickstart: handwritten digits
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb)
+
+Start with a short CPU tutorial using PyPI (`rda-means==0.4.0`): visualize centroids, evaluate MSE/ARI/NMI/Purity, explore k, and compare Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections reuse the tagged v0.4.0 matched-initialization benchmark, including Faiss, SparseKmeans, Hartigan-family and GPU baselines. Basic cells need no GPU, ZIP, Git clone or Google Drive; optional benchmark sections require Linux/Colab, dependency setup and may require data downloads. Benchmark switches are OFF by default.
+
 ## Install locally
 
 Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from [PyPI](https://pypi.org/project/rda-means/):

@@ -10,6 +10,12 @@ Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼�
 
 [英語README](README.md) · [API](docs/API.md) · [比較実験仕様](docs/BENCHMARK.md) · [公開チェックリスト](docs/RELEASE_CHECKLIST.md)
 
+## Quickstart：手書き数字クラスタリング
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb)
+
+PyPI版（`rda-means==0.4.0`）による基本編で、重心画像・MSE/ARI/NMI/Purity・クラスタ数の変更、Lloyd・Elkan・MiniBatchKMeans・任意の公式e-meansを体験できます。任意のCPU・GPU比較編では、正式タグv0.4.0の既存ベンチマークを利用し、同一初期重心を監査してFaiss・SparseKmeans・Hartigan系・GPU方式を比較します。基本編はGPU・ZIP・Git clone・Drive不要。比較編はLinux/Colabと依存関係のセットアップが必要で、データのダウンロードを伴う場合があります。比較編のスイッチは初期値OFFです。
+
 ## インストール
 
 Python 3.10以上。比較実験の対象環境はLinux/Colabです。[PyPI](https://pypi.org/project/rda-means/)からライブラリをインストールできます。
