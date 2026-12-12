@@ -4,7 +4,7 @@
   <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**正式版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0` です。
 
