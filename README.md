@@ -1,5 +1,7 @@
 # RDA-means
 
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
+
 <p align="center">
   <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
 </p>
@@ -8,13 +10,23 @@
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
-**Stable version.** The software is version `0.4.0` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [日本語](README_JA.md) · [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
+**Stable version.** The software is version `0.4.0` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
 
 ## Quickstart: handwritten digits
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb)
+| Language / 言語 / 语言 | Google Colab |
+|---|---|
+| English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
+| 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
+| 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
-Start with a short CPU tutorial using PyPI (`rda-means==0.4.0`): visualize centroids, evaluate MSE/ARI/NMI/Purity, explore k, and compare Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections reuse the tagged v0.4.0 matched-initialization benchmark, including Faiss, SparseKmeans, Hartigan-family and GPU baselines. Basic cells need no GPU, ZIP, Git clone or Google Drive; optional benchmark sections require Linux/Colab, dependency setup and may require data downloads. Benchmark switches are OFF by default.
+Learn clustering with handwritten digits: visualize cluster centers, change the number of clusters, evaluate results and compare RDA-means with Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections compare additional methods on dense and sparse data using the existing v0.4.0 benchmark. The basic section needs only a CPU and PyPI; no ZIP or Google Drive is required. Additional comparisons are off by default.
+
+<a id="other-languages"></a>
+### Other languages
+
+Use your browser's page translation (e.g. [Chrome translation](https://support.google.com/chrome/answer/173424)) to read this README in another language. For Colab, use the **Other languages** notebook above to create a translated copy of the English Quickstart. Select a target language and explicitly enable translation. It sends only public explanatory Markdown to an external Google Translate service through the third-party `deep-translator` library; no code, datasets or results are sent to translation. It requires Internet access, may be unavailable, and may leave untranslated passages. Review machine-translated explanations before use. Code, parameter names, CSV columns and technical output are shared across all languages. The English, Japanese and Simplified Chinese editions work without translation services.
 
 ## Install locally
 
