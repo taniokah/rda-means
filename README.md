@@ -4,7 +4,7 @@
   <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
@@ -12,7 +12,15 @@ Relocation with Delta Updates and Annealing: time-budgeted k-means-type clusteri
 
 ## Install locally
 
-Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from the cloned repository (NumPy, SciPy, scikit-learn, Numba and threadpoolctl are required):
+Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from [PyPI](https://pypi.org/project/rda-means/):
+
+```bash
+python -m pip install rda-means
+```
+
+For reproducibility, use `python -m pip install rda-means==0.4.0`. Installation and import of version 0.4.0 were verified in Colab (Python 3.13).
+
+To run the repository examples or develop the software, clone the source repository:
 
 ```bash
 git clone https://github.com/taniokah/rda-means.git
@@ -21,7 +29,7 @@ python -m pip install .
 python examples/01_dense.py
 ```
 
-For development/plotting: `python -m pip install -e '.[test,benchmark]'`. No PyPI upload has been made. GPU execution additionally requires a compatible CUDA runtime and CuPy; the full benchmark requires separate baseline environments. Do not install competing Faiss distributions into the same Python environment.
+For development/plotting: `python -m pip install -e '.[test,benchmark]'`. GPU execution additionally requires a compatible CUDA runtime and CuPy; the full benchmark requires separate baseline environments. Do not install competing Faiss distributions into the same Python environment.
 
 ```python
 from sklearn.datasets import load_digits
