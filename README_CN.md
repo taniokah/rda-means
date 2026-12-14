@@ -1,16 +1,39 @@
 # RDA-means — 简体中文
 
-[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md)
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
 
 <p align="center">
-  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+  <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模拟退火）：在给定时间预算下，利用精确的目标函数变化量、逐点迁移和退火进行 k-means 类聚类。统一的 Python API 支持稠密数组和 CSR 稀疏矩阵。实验性的倒排索引 CPU 并行及 CUDA 混合实现加速索引构建与候选筛选，迁移仍按顺序执行。
 
-**稳定版本。** Python 版本号为 `0.4.0`（PEP 440）；学习核心和比较规则自 `0.3.3.dev0` 起保持不变。[API](docs/API.md) · [基准测试协议](docs/BENCHMARK.md) · [发布检查清单](docs/RELEASE_CHECKLIST.md)。
+**v0.4.1：面向资源约束的自动配置。** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
+
+```python
+from sklearn.datasets import load_digits
+from rda_means import RDAMeans
+
+X = load_digits().data / 16.0
+model = RDAMeans(n_clusters=16, backend="auto", device="auto",
+                 time_budget_ms="auto", policy="balanced")
+model.fit(X)
+print(model.selected_backend_, model.selected_threads_)
+print(model.selection_reason_)
+print(model.get_execution_report())
+```
+
+| 策略 | 自动时间预算的名义下限 | 安全系数 | 相对参考训练 MSE 的目标误差 |
+|---|---:|---:|---:|
+| `fast` | 500 ms | 1 倍 | 5% |
+| `balanced` | 2 秒 | 1.5 倍 | 1% |
+| `quality` | 6 秒 | 3 倍 | 0.1% |
+
+Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标（共 162/162；Intel Xeon、2 个可用线程、Tesla T4）。参考结果来自所选配置的 60 秒预算，并不保证未知数据的精度。本版本自动选择 CPU；CSR 并行 CPU 和 CUDA 混合模式可手动指定。时间预算并非严格的实际运行时间上限，内存上限为估计值。显式数值时间预算优先于策略，自动时间上限（默认 60 秒）可覆盖名义下限。
+
+快速入门基础篇使用 0.4.1；可选 CPU/GPU 比较篇及历史基准测试复现 0.4.0。
 
 ## 快速入门：手写数字聚类
 
@@ -19,8 +42,15 @@ Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 以手写数字为例，学习簇中心可视化、改变簇的数量和聚类评价，并与 Lloyd、Elkan、MiniBatchKMeans 及可选的官方 e-means 比较。可选的 CPU 和 GPU 比较篇使用 v0.4.0 现有基准测试，在稠密和稀疏数据上比较其他方法。基础篇仅需 CPU 和 PyPI，无需 ZIP 或 Google Drive。附加比较默认关闭。
+
+<a id="other-languages"></a>
+### 其他语言
+
+可通过浏览器的网页翻译功能（例如 [Chrome 翻译](https://support.google.com/chrome/answer/173424?hl=zh-Hans)）阅读其他语言的 README。若要在 Colab 中学习，可打开上面的 **Other languages** Notebook，选择目标语言并明确启用翻译。该工具通过第三方 `deep-translator` 库将公开的 Markdown 说明文本发送给外部 Google 翻译服务，不发送代码、数据集或实验结果用于翻译。需要网络连接；服务可能不可用，部分文本可能保留原文。请核对机器翻译后再使用。各语言版本共用代码、参数名称、CSV 列名和技术输出。英文、日文和简体中文版本无需翻译服务。
+
 
 ## 本地安装
 
@@ -30,7 +60,7 @@ Python >=3.10；经过基准测试验证的平台为 Linux/Colab。从 [PyPI](ht
 python -m pip install rda-means
 ```
 
-为保证可复现性，使用 `python -m pip install rda-means==0.4.0`。已在 Colab（Python 3.13）验证该版本的安装和导入。
+为保证可复现性，使用 `python -m pip install rda-means==0.4.1`。RC 版本已在 Colab（Python 3.13）验证，正式版本不改变学习核心。
 
 要运行仓库示例或开发软件，请克隆源码仓库：
 
@@ -92,5 +122,7 @@ Demo 是有限的迭代上限搜索演示，不是各方法最优性能的排名
 ## 许可证和引用
 
 原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。请使用 [CITATION.cff](CITATION.cff) 引用准确的软件版本。v0.4.0 已存档至 Zenodo：[版本 DOI](https://doi.org/10.5281/zenodo.25108293)；[概念 DOI（所有版本）](https://doi.org/10.5281/zenodo.25108292)。
+
+引用 0.4.1 时请使用 [CITATION.cff](CITATION.cff) 和[版本发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)。以下版本 DOI 仅适用于 0.4.0。
 
 > Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.

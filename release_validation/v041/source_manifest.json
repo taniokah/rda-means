@@ -1,0 +1,34 @@
+{
+  "version": "0.4.1",
+  "reference_version": "0.4.1rc1",
+  "source_hashes": {
+    "_auto.py": "eebf11cb66b9af91b18c6defa1c1735b4248bb6d9c955f54b39d0120353546ec",
+    "_budget_coefficients.py": "ca2dcb1aa5721d474985dafeebc0745813466f70fd867876bb521433b01e5fc6",
+    "_adapter.py": "eaebb979bc5636ceaaabb3b7cf2ad456764c69fc9ce0fe1b3c7838dab6401380",
+    "__init__.py": "51bade7264cd0c91d8f390a1fd53914a74d790e0f5af81855cdcf024bf3b424d",
+    "benchmark.py": "03ea0c68b195e7ba741081fdd37d3a9370110c4186dfeac5ee65ee39a80d4794",
+    "model.py": "cdfa19392a645c509dc92451d14b6652983823fefa77bb50de8b3c117b20a745",
+    "_engine/rda_datasets.py": "b24ac65089e17bf014f7550e0c9f86fe34a3981fde83d85a82e8b0f312dfd30a",
+    "_engine/cbi_v123_kernels.py": "7020a6d5b6ab591c199b4c25ca3674190881d8ce0fa8f9ba0dbfc8383a53c168",
+    "_engine/cbi_random_init_v150.py": "ad6952a488fa254446b0d9e06bf02c460cfc343039adf6542f17a316b72fe67d",
+    "_engine/fast_select.py": "d1ed0dee38947e3124b85c9408bdbe41e98edf309c41abed8f967a1ab39e9824",
+    "_engine/v148_full64.py": "a99883ab0c0e16035b09f7ba240d1aa7153ef4f09f092cf4870531175f61c995",
+    "_engine/__init__.py": "4246bf600028926f6d65f81349c835be8a1a021c54af76fb73629edbb1fc3ff1",
+    "_engine/rda_v154_init_shared.py": "732de5c3a774a87e17e6f401ca6dbd41cffc26c1d8512cafb0a9adf005b9dd17",
+    "_engine/cbi_v115_candidates.py": "f9b87de4e2021c976566d87253c0ac043217044e5ae783d8eebed7b689c1a4c7",
+    "_engine/rda_matched_init_v157.py": "f597a826ecb683aed67dec3c02e740232f1a4ec8eff83416f84e4b2675a97cd9",
+    "_engine/datasets_extended.py": "9e16c4ef97000ebb654703e01f0a6639c9dce48e3687041350793a60d12b9cd0",
+    "_engine/rda_sparse.py": "940f4fca828317145f476fcc3452e37783da413ca6e7e97f84a2bb21486f66d2",
+    "_engine/index_hartigan.py": "54250825b57cf8a3ce253a496a7e2ddd0e80394980ba34dac443eb015f28739d",
+    "_engine/journal_data.py": "4756c2650e602d8f7385c7d325366fb89af7aa4aea9f5c30673fb3334defb4b3",
+    "_engine/legacy_inverted.py": "20c3561926a8bbf66914bdeef7c06ba43cef2626efb41c50f5e0c1f168dedfb0",
+    "_engine/rda_v1603_parallel.py": "cb704e5b4e3eb946e61e79fb1fbafd70687bd9cf0564069890d68c4ae2263e2f",
+    "_engine/gpu_p2_cap_search.py": "df7dce0505153ad1616814f97772ea7865d52c7894d1895502304dd603f9c954",
+    "_engine/v132_early.py": "d669f83943db68d67aed116339577f5390c69995d0d2db197489eb3f0ee79164",
+    "_engine/rda_gpu_phase1.py": "fdd91ed70ac3d94799d2c7fae7758dd2a0b2e34e7509fd3ad6030864b7f0f05a",
+    "_engine/original_data.py": "575d95a3013282349aec71afeecec29af71785bb5b76dff173760de0293bd7e0"
+  },
+  "changed_python_files_vs_confirm": [
+    "__init__.py"
+  ]
+}

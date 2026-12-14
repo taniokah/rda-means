@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.1 — resource-aware automatic configuration
+- Promote the validated 0.4.1rc1 to 0.4.1; change version metadata only in Python package code.
+- Three opt-in policies with automatic time budgets, conservative resource estimates and execution reports. Existing defaults remain unchanged.
+- Pilot 08 confirm (Intel Xeon, 2 available threads, Tesla T4): all 54 conditions per policy met the respective training-MSE target relative to its selected configuration's 60-second-budget reference (162/162); two manual CUDA modes passed. These are empirical results, not guarantees.
+- Update English, Japanese and Simplified Chinese Quickstarts; retain the historical v0.4.0 optional benchmark protocol.
+- See [automatic configuration](docs/AUTO_CONFIGURATION.md) and [validation](release_validation/v041/README.md) for limitations. Hosted CI, production publishing and DOI assignment are separate release steps.
+
+## 0.4.1rc1 — resource-aware configuration (candidate)
+- Opt-in automatic Dense/CSR selection with explicit resource ceilings and short-time guard.
+- `fast`, `balanced`, `quality` automatic time policies, exploratory Pilot 02 calibration and configurable cap.
+- Execution reports, selected configuration, timing observations, objective checkpoints and honest termination status.
+- Preserve v0.4.0 defaults and all learning kernels. GPU and indexed CPU remain manually selectable.
+- Independent policy/GPU/heterogeneous-hardware validation remains a release gate.
+
 ## 0.4.0 — stable release preparation
 - Promote the RC1 package version to 0.4.0; synchronize CI, citation, documentation, and Colab source version.
 - Use a separate run-name prefix for the stable benchmark; retain historical RC1 evidence.

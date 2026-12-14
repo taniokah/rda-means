@@ -1,6 +1,7 @@
 """Public adapter over the frozen GPU-P2 Fix4 RDA CPU implementation."""
 from contextlib import contextmanager
 import threading
+from time import perf_counter
 import numpy as np
 from scipy import sparse
 import numba
@@ -109,7 +110,13 @@ class RDAMeans:
                 for _ in range(2):
                     run((2000.,))
             if patch: patch.reset()
-            states = run(budgets)
+            # Observe optimization duration only; do not change the kernel or its deadlines.
+            optimization_start = perf_counter()
+            try:
+                states = run(budgets)
+            finally:
+                self.engine_optimization_ms_ = (perf_counter() - optimization_start) * 1000
+                self.engine_deadline_ms_ = budgets[-1]
             if patch:
                 if self.device == "cuda": self.gpu_profile_ = patch.report()
                 else: self.parallel_profile_ = patch.report()
@@ -134,3 +141,8 @@ class RDAMeans:
             raise ValueError('Feature dimension mismatch')
         with execution_context(int(self.n_threads)):
             return _nearest(X, self.cluster_centers_)
+
+# Preserve the frozen adapter above as the implementation used by the new facade.
+from ._adapter import adapter as _resource_adapter
+from ._auto import ResourceLimitError
+RDAMeans = _resource_adapter(RDAMeans, BudgetExceededError, execution_context, score, _nearest)

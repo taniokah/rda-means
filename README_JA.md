@@ -1,16 +1,39 @@
 # RDA-means — 日本語
 
-[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md)
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
 
 <p align="center">
-  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+  <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
-Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。**正式版**です。学習エンジンと評価規則はv0.3.3から凍結しています。Python上のバージョン表記は `0.4.0` です。
+Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。
 
-[API](docs/API.md) · [比較実験仕様](docs/BENCHMARK.md) · [公開チェックリスト](docs/RELEASE_CHECKLIST.md)
+**v0.4.1：計算資源制約付き自動設定。** 従来の学習エンジンと手動設定の初期値を維持します。自動設定を明示的に有効化すると、推定資源上限内でDense/CSR、CPUスレッド数、時間予算を選択します。自動設定の標準ポリシーは `balanced` です。[API](docs/API.md) · [自動設定の仕様](docs/AUTO_CONFIGURATION.md) · [検証結果](release_validation/v041/README.md)。
+
+```python
+from sklearn.datasets import load_digits
+from rda_means import RDAMeans
+
+X = load_digits().data / 16.0
+model = RDAMeans(n_clusters=16, backend="auto", device="auto",
+                 time_budget_ms="auto", policy="balanced")
+model.fit(X)
+print(model.selected_backend_, model.selected_threads_)
+print(model.selection_reason_)
+print(model.get_execution_report())
+```
+
+| ポリシー | 自動時間予算の名目下限 | 安全係数 | 参照Train MSEに対する目標相対誤差 |
+|---|---:|---:|---:|
+| `fast` | 500ms | 1倍 | 5% |
+| `balanced` | 2秒 | 1.5倍 | 1% |
+| `quality` | 6秒 | 3倍 | 0.1% |
+
+Pilot 08の最終確認では、選択構成ごとの60秒予算の参照結果に対し、各ポリシー54/54条件で目標を達成しました（計162/162、Intel Xeon・利用可能2スレッド・Tesla T4）。未知データでの精度を保証するものではありません。本版の自動設定はCPUを選択し、CSR並列CPU・CUDAハイブリッドは手動指定できます。時間予算は厳密な実時間上限ではなく、メモリ上限は推定値です。明示した数値の時間予算はポリシーに優先し、自動設定上限（標準60秒）は名目下限に優先します。
+
+Quickstart基本編は0.4.1、任意のCPU/GPU比較編と従来のベンチマークは0.4.0の再現用です。
 
 ## Quickstart：手書き数字クラスタリング
 
@@ -19,8 +42,14 @@ Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 手書き数字を使ってクラスタリングを学びましょう。クラスタ重心の可視化、クラスタ数の変更、評価、Lloyd・Elkan・MiniBatchKMeans・任意の公式e-meansとの比較を体験できます。任意のCPU・GPU比較編では、既存のv0.4.0比較実験環境を使って密行列・疎行列に対する追加の手法を比較します。基本編はCPUとPyPIだけで実行でき、ZIPやGoogle Driveは不要です。追加の比較編は初期値OFFです。
+
+<a id="other-languages"></a>
+### その他の言語
+
+READMEはブラウザのページ翻訳機能（例：[Chromeの翻訳機能](https://support.google.com/chrome/answer/173424?hl=ja)）で任意の対応言語に翻訳できます。Colabで学習する場合は上の **Other languages** から翻訳用Notebookを開き、翻訳先の言語を指定し、翻訳を明示的に有効にしてください。外部サービス（サードパーティーの `deep-translator` を通じたGoogle翻訳）に送信するのは公開済みの説明用Markdownだけで、コード、データ、実験結果は翻訳に送信しません。ネット接続が必要で、サービスが利用できない場合や訳されない箇所もあります。機械翻訳の内容は確認してから利用してください。コード、設定名、CSV列名、技術的な出力は全言語共通です。英語・日本語・中国語（簡体字）版には翻訳サービスは不要です。
 
 ## インストール
 
@@ -30,7 +59,7 @@ Python 3.10以上。比較実験の対象環境はLinux/Colabです。[PyPI](htt
 python -m pip install rda-means
 ```
 
-再現性を確保するには `python -m pip install rda-means==0.4.0` を使用してください。Colab（Python 3.13）でv0.4.0のインストールとimportを確認済みです。
+再現性を確保するには `python -m pip install rda-means==0.4.1` を使用してください。Colab（Python 3.13）で検証したRC版から学習エンジンを変更せず正式版に移行します。
 
 リポジトリのサンプルや開発環境を利用する場合は、GitHubからソースを取得します。
 
@@ -89,5 +118,7 @@ Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基
 ## ライセンス・引用
 
 オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。v0.4.0はZenodoに登録されています。[バージョン固有DOI](https://doi.org/10.5281/zenodo.25108293)・[全バージョン共通DOI](https://doi.org/10.5281/zenodo.25108292)。
+
+0.4.1の引用には[CITATION.cff](CITATION.cff)と[バージョン別リリース](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)を使用してください。以下のバージョン固有DOIは0.4.0専用です。
 
 > Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.

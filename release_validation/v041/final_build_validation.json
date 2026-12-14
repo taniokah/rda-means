@@ -1,0 +1,40 @@
+{
+  "version": "0.4.1",
+  "python": "3.13.5",
+  "installed_wheel_tests": {
+    "passed": 38,
+    "failed": 0
+  },
+  "dense_example": "PASS",
+  "quickstart_auto_cell": {
+    "status": "PASS",
+    "shape": [
+      16,
+      64
+    ],
+    "policy": "balanced",
+    "backend": "dense",
+    "device": "cpu",
+    "threads": 1,
+    "budget_ms": 2000.0,
+    "report_json_roundtrip": true
+  },
+  "notebook_schema_and_code_syntax": "PASS (EN, JA, CN and translation; IPython install magic excluded from Python compile)",
+  "readme_local_links": "PASS",
+  "workflow_yaml_parse": "PASS",
+  "wheel_and_sdist_source_hashes": "25/25",
+  "rc_confirm_source_hashes": "24/25; version literal only changed",
+  "old_engine_and_benchmark_sources": "20/20 byte identical",
+  "hosted_ci": "NOT RUN",
+  "twine_check": "NOT RUN (not installed locally; required by publish workflow)",
+  "colab_quickstarts_after_pypi_release": "NOT RUN",
+  "external_publication": "NOT PERFORMED",
+  "source_result_zip_sha256": {
+    "rc041_e0b0f6cb0b8faa74_RESULTS_EXPORT.zip": "14e397170fc3366543242bcd5fe37f3d01d91af4d9c3f32a585fd2c2eab38895",
+    "rc041_c6ad0f398d1c3b61_RESULTS_EXPORT.zip": "98914bc8bda1a7512dcc79a6eadc366c07300a07cbf3c38a57d939bed32c1079"
+  },
+  "distribution_sha256": {
+    "rda_means-0.4.1-py3-none-any.whl": "81c8bd9e560aee202ec183a3893fe3d1676c9af6c100c1ce32359502e5ca3d7c",
+    "rda_means-0.4.1.tar.gz": "bf876939e68e2ea428fb7a97383147d4e945ff20dcd18428d0f3aecd2b576d94"
+  }
+}

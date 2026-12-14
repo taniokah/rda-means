@@ -2,10 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "RDA-means: Relocation with Delta Updates and Annealing"
 type: software
-version: "0.4.0"
-license: MIT
-doi: 10.5281/zenodo.25108293
+version: "0.4.1"
 repository-code: https://github.com/taniokah/rda-means
+license: MIT
 authors:
   - family-names: Tanioka
     given-names: Hiroki

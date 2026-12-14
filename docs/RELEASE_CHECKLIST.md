@@ -13,3 +13,13 @@
 - [ ] Confirm permission for any GitHub-style cat artwork or remove it before public distribution.
 
 Full 21+9 fixed-five RC runs, adaptive vs legacy MSE equivalence, live GPU watchdog restart and portability beyond tested environments remain outside the demonstrated validation scope. Series B remains distinct in timing and initialization. Never merge Series A and B. No DOI or repository URL is assumed. Historical logs and original archives remain separately retained for provenance.
+
+## v0.4.1 release gates
+
+- [x] Pilot 08 confirm: 410 executions, 162/162 policy targets; manual CUDA smoke.
+- [x] Freeze RC code, promote version metadata, retain original defaults.
+- [ ] Review overlay against actual GitHub main and run hosted CPU CI.
+- [ ] Create and push v0.4.1 tag from reviewed commit; verify SHA.
+- [ ] Run PyPI workflow with publish disabled; inspect wheel/sdist and tests.
+- [ ] Publish through Trusted Publishing after approval; verify PyPI install and Colab basic Quickstarts.
+- [ ] Create GitHub Release, archive through Zenodo, then record new version DOI without changing old DOI.

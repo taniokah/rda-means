@@ -1,16 +1,39 @@
 # RDA-means
 
-[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md)
+[English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
 
 <p align="center">
-  <img src="assets/cat-icon.png" width="128" alt="Cat icon (design preview)">
+  <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
-**Stable version.** The software is version `0.4.0` (PEP 440); the learning kernels and comparison policies are frozen from `0.3.3.dev0`. [API](docs/API.md) · [Benchmark protocol](docs/BENCHMARK.md) · [Release gates](docs/RELEASE_CHECKLIST.md).
+**Version 0.4.1 — resource-aware automatic configuration.** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
+
+```python
+from sklearn.datasets import load_digits
+from rda_means import RDAMeans
+
+X = load_digits().data / 16.0
+model = RDAMeans(n_clusters=16, backend="auto", device="auto",
+                 time_budget_ms="auto", policy="balanced")
+model.fit(X)
+print(model.selected_backend_, model.selected_threads_)
+print(model.selection_reason_)
+print(model.get_execution_report())
+```
+
+| Policy | Minimum nominal auto budget | Safety factor | Target relative training-MSE gap |
+|---|---:|---:|---:|
+| `fast` | 500 ms | 1× | 5% |
+| `balanced` | 2 s | 1.5× | 1% |
+| `quality` | 6 s | 3× | 0.1% |
+
+Pilot 08 confirm: 54/54 conditions per policy met the target against a 60-second-budget reference for the selected execution configuration (162/162, Intel Xeon with two available threads, Tesla T4). These results are not accuracy guarantees. Auto selects CPU in this version; CSR indexed CPU and hybrid CUDA remain manually selectable. Time budgets are not hard wall-clock limits and memory ceilings are estimates. Explicit numeric budgets override the time policy. The auto cap (default 60 s) may override the nominal floors.
+
+The basic Quickstarts use 0.4.1; the optional CPU/GPU comparison sections and historical benchmark reproduce 0.4.0.
 
 ## Quickstart: handwritten digits
 
@@ -19,8 +42,14 @@ Relocation with Delta Updates and Annealing: time-budgeted k-means-type clusteri
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 Learn clustering with handwritten digits: visualize cluster centers, change the number of clusters, evaluate results and compare RDA-means with Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections compare additional methods on dense and sparse data using the existing v0.4.0 benchmark. The basic section needs only a CPU and PyPI; no ZIP or Google Drive is required. Additional comparisons are off by default.
+
+<a id="other-languages"></a>
+### Other languages
+
+Use your browser's page translation (e.g. [Chrome translation](https://support.google.com/chrome/answer/173424)) to read this README in another language. For Colab, use the **Other languages** notebook above to create a translated copy of the English Quickstart. Select a target language and explicitly enable translation. It sends only public explanatory Markdown to an external Google Translate service through the third-party `deep-translator` library; no code, datasets or results are sent to translation. It requires Internet access, may be unavailable, and may leave untranslated passages. Review machine-translated explanations before use. Code, parameter names, CSV columns and technical output are shared across all languages. The English, Japanese and Simplified Chinese editions work without translation services.
 
 ## Install locally
 
@@ -30,7 +59,7 @@ Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core 
 python -m pip install rda-means
 ```
 
-For reproducibility, use `python -m pip install rda-means==0.4.0`. Installation and import of version 0.4.0 were verified in Colab (Python 3.13).
+For reproducibility, use `python -m pip install rda-means==0.4.1`. The RC wheel was validated in Colab (Python 3.13); this version promotes that code without changing the learning engines.
 
 To run the repository examples or develop the software, clone the source repository:
 
@@ -92,5 +121,7 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 ## License and citation
 
 Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
+
+For version 0.4.1, use [CITATION.cff](CITATION.cff) and the [versioned release](https://github.com/taniokah/rda-means/releases/tag/v0.4.1). The version-specific DOI below is historical (0.4.0 only).
 
 > Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.
