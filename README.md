@@ -6,7 +6,7 @@
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
 
@@ -122,6 +122,10 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
 
-For version 0.4.1, use [CITATION.cff](CITATION.cff) and the [versioned release](https://github.com/taniokah/rda-means/releases/tag/v0.4.1). The version-specific DOI below is historical (0.4.0 only).
+**Current release (v0.4.1).** Cite [CITATION.cff](CITATION.cff) and the [versioned GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.1). The Zenodo version-specific DOI for v0.4.1 is not yet verified here. The concept DOI covers all versions and must not be treated as the v0.4.1-specific DOI.
+
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.1. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.1>.
+
+**Historical release (v0.4.0).**
 
 > Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.

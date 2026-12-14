@@ -6,7 +6,7 @@
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模拟退火）：在给定时间预算下，利用精确的目标函数变化量、逐点迁移和退火进行 k-means 类聚类。统一的 Python API 支持稠密数组和 CSR 稀疏矩阵。实验性的倒排索引 CPU 并行及 CUDA 混合实现加速索引构建与候选筛选，迁移仍按顺序执行。
 
@@ -123,6 +123,10 @@ Demo 是有限的迭代上限搜索演示，不是各方法最优性能的排名
 
 原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。请使用 [CITATION.cff](CITATION.cff) 引用准确的软件版本。v0.4.0 已存档至 Zenodo：[版本 DOI](https://doi.org/10.5281/zenodo.25108293)；[概念 DOI（所有版本）](https://doi.org/10.5281/zenodo.25108292)。
 
-引用 0.4.1 时请使用 [CITATION.cff](CITATION.cff) 和[版本发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)。以下版本 DOI 仅适用于 0.4.0。
+**当前版本（v0.4.1）。** 请引用 [CITATION.cff](CITATION.cff) 和[对应版本的 GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)。目前尚未确认 v0.4.1 的 Zenodo 版本专属 DOI。概念 DOI 涵盖所有版本，不应视为 v0.4.1 的专属 DOI。
+
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.1. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.1>.
+
+**历史版本（v0.4.0）。**
 
 > Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.0. Research software, 2026. Zenodo. <https://doi.org/10.5281/zenodo.25108293>.
