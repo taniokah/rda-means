@@ -3,6 +3,10 @@ name: Publish RDA-means to PyPI
 'on':
   workflow_dispatch:
     inputs:
+      release_sha:
+        description: "Full 40-character commit SHA of reviewed v0.4.1 tag"
+        required: true
+        type: string
       publish:
         description: 'Publish to production PyPI (leave unchecked for build/test only)'
         required: true
@@ -13,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pypi-rda-means-v0.4.0
+  group: pypi-rda-means-v0.4.1
   cancel-in-progress: false
 
 jobs:
@@ -31,11 +35,20 @@ jobs:
       - name: Checkout archived release
         uses: actions/checkout@v4
         with:
-          ref: refs/tags/v0.4.0
+          ref: refs/tags/v0.4.1
           persist-credentials: false
       - name: Verify archived source identity
+        env:
+          EXPECTED_SHA: ${{ inputs.release_sha }}
         run: |
-          test "$(git rev-parse HEAD)" = 'b0ab8409e47512b5b17e5d22ec99b9a159737531'
+          test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
+          python - <<'PYCODE'
+          import hashlib, json, pathlib
+          root = pathlib.Path('src/rda_means')
+          expected = json.loads(pathlib.Path('release_validation/v041/source_manifest.json').read_text())['source_hashes']
+          actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*.py')}
+          assert actual == expected, 'Release source hashes differ from validated manifest'
+          PYCODE
           git rev-parse HEAD
       - uses: actions/setup-python@v5
         with:
@@ -49,13 +62,13 @@ jobs:
       - name: Verify installed wheel
         run: |
           python -m pip install dist/*.whl pytest pandas matplotlib
-          python -c "import rda_means; from importlib.metadata import version; assert version('rda-means') == '0.4.0'; assert rda_means.__version__ == '0.4.0'; print(rda_means.__file__)"
+          python -c "import rda_means; from importlib.metadata import version; assert version('rda-means') == '0.4.1'; assert rda_means.__version__ == '0.4.1'; print(rda_means.__file__)"
           python -m pytest -q tests
           python examples/01_dense.py
       - name: Upload checked distributions
         uses: actions/upload-artifact@v4
         with:
-          name: rda-means-v0.4.0-distributions
+          name: rda-means-v0.4.1-distributions
           path: dist/*
           if-no-files-found: error
 
@@ -66,14 +79,14 @@ jobs:
     timeout-minutes: 15
     environment:
       name: pypi
-      url: https://pypi.org/project/rda-means/0.4.0/
+      url: https://pypi.org/project/rda-means/0.4.1/
     permissions:
       id-token: write
     steps:
       - name: Download checked distributions
         uses: actions/download-artifact@v4
         with:
-          name: rda-means-v0.4.0-distributions
+          name: rda-means-v0.4.1-distributions
           path: dist/
       - name: Publish to PyPI using Trusted Publishing
         uses: pypa/gh-action-pypi-publish@release/v1
