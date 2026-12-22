@@ -22,7 +22,7 @@ print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
 
 [使い方](DENSE_GPU_JA.md) · [変更点](RELEASE_NOTES_v0.4.2_JA.md) · [実機検証](release_validation/v042/README.md)
 
-**v0.4.1：計算資源制約付き自動設定。** 従来の学習エンジンと手動設定の初期値を維持します。自動設定を明示的に有効化すると、推定資源上限内でDense/CSR、CPUスレッド数、時間予算を選択します。自動設定の標準ポリシーは `balanced` です。[API](docs/API.md) · [自動設定の仕様](docs/AUTO_CONFIGURATION.md) · [検証結果](release_validation/v041/README.md)。
+**計算資源に応じた自動設定（v0.4.1で導入）** 従来の学習エンジンと手動設定の初期値を維持します。自動設定を明示的に有効化すると、推定資源上限内でDense/CSR、CPUスレッド数、時間予算を選択します。自動設定の標準ポリシーは `balanced` です。[API](docs/API.md) · [自動設定の仕様](docs/AUTO_CONFIGURATION.md) · [検証結果](release_validation/v041/README.md)。
 
 ```python
 from sklearn.datasets import load_digits
@@ -45,7 +45,7 @@ print(model.get_execution_report())
 
 Pilot 08の最終確認では、選択構成ごとの60秒予算の参照結果に対し、各ポリシー54/54条件で目標を達成しました（計162/162、Intel Xeon・利用可能2スレッド・Tesla T4）。未知データでの精度を保証するものではありません。本版の自動設定はCPUを選択し、CSR並列CPU・CUDAハイブリッドは手動指定できます。時間予算は厳密な実時間上限ではなく、メモリ上限は推定値です。明示した数値の時間予算はポリシーに優先し、自動設定上限（標準60秒）は名目下限に優先します。
 
-Quickstart基本編は0.4.1、任意のCPU/GPU比較編と従来のベンチマークは0.4.0の再現用です。
+Quickstartの基本編と密行列のGPU実習は **v0.4.2** を使用します。GPUがない環境でもブロック分割の見積もりを確認できます。過去のCPU・GPU比較実験と統合ベンチマークは再現用にv0.4.0に固定しています。
 
 ## Quickstart：手書き数字クラスタリング
 
@@ -65,10 +65,10 @@ READMEはブラウザのページ翻訳機能（例：[Chromeの翻訳機能](ht
 
 ## インストール
 
-Python 3.10 以上で GitHub の v0.4.2 タグを指定してインストールできます。
+Python 3.10以上で、Quickstartと同じv0.4.2をPyPIからインストールできます。
 
 ```bash
-python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
+python -m pip install rda-means==0.4.2
 ```
 
 リポジトリのサンプルや開発環境を利用する場合は、GitHubからソースを取得します。

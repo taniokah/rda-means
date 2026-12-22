@@ -22,7 +22,7 @@ print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
 
 [更新说明](RELEASE_NOTES_v0.4.2_CN.md) · [GPU 验证](release_validation/v042/README.md)
 
-**v0.4.1：面向资源约束的自动配置。** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
+**基于资源限制的自动配置（自 v0.4.1 引入）** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
 
 ```python
 from sklearn.datasets import load_digits
@@ -45,7 +45,7 @@ print(model.get_execution_report())
 
 Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标（共 162/162；Intel Xeon、2 个可用线程、Tesla T4）。参考结果来自所选配置的 60 秒预算，并不保证未知数据的精度。本版本自动选择 CPU；CSR 并行 CPU 和 CUDA 混合模式可手动指定。时间预算并非严格的实际运行时间上限，内存上限为估计值。显式数值时间预算优先于策略，自动时间上限（默认 60 秒）可覆盖名义下限。
 
-快速入门基础篇使用 0.4.1；可选 CPU/GPU 比较篇及历史基准测试复现 0.4.0。
+快速入门基础篇和稠密矩阵 GPU 示例使用 **v0.4.2**。在 CPU 上也可以估计分块数。为复现以往的实验，可选的 CPU 和 GPU 比较以及统一基准测试仍使用 v0.4.0。
 
 ## 快速入门：手写数字聚类
 
@@ -66,10 +66,10 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 
 ## 本地安装
 
-使用 Python 3.10 或更高版本，可通过 GitHub 的 v0.4.2 标签安装。
+使用 Python 3.10 或更高版本，从 PyPI 安装与快速入门相同的 v0.4.2。
 
 ```bash
-python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
+python -m pip install rda-means==0.4.2
 ```
 
 要运行仓库示例或开发软件，请克隆源码仓库：

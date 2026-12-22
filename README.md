@@ -22,7 +22,7 @@ print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
 
 [Release notes](RELEASE_NOTES_v0.4.2.md) · [GPU validation](release_validation/v042/README.md)
 
-**Version 0.4.1 — resource-aware automatic configuration.** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
+**Resource-aware configuration (introduced in v0.4.1)** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
 
 ```python
 from sklearn.datasets import load_digits
@@ -45,7 +45,7 @@ print(model.get_execution_report())
 
 Pilot 08 confirm: 54/54 conditions per policy met the target against a 60-second-budget reference for the selected execution configuration (162/162, Intel Xeon with two available threads, Tesla T4). These results are not accuracy guarantees. Auto selects CPU in this version; CSR indexed CPU and hybrid CUDA remain manually selectable. Time budgets are not hard wall-clock limits and memory ceilings are estimates. Explicit numeric budgets override the time policy. The auto cap (default 60 s) may override the nominal floors.
 
-The basic Quickstarts use 0.4.1; the optional CPU/GPU comparison sections and historical benchmark reproduce 0.4.0.
+The Quickstarts use **v0.4.2** for the basic tutorial and dense GPU example. You can explore block sizes on a CPU. The optional historical CPU and GPU comparisons and the unified benchmark use v0.4.0 for reproducibility.
 
 ## Quickstart: handwritten digits
 
@@ -65,10 +65,10 @@ Use your browser's page translation (e.g. [Chrome translation](https://support.g
 
 ## Install locally
 
-Python 3.10 or later. To install the source at the v0.4.2 GitHub tag, run the following command.
+With Python 3.10 or later, install the same v0.4.2 release used by the Quickstarts from PyPI.
 
 ```bash
-python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
+python -m pip install rda-means==0.4.2
 ```
 
 To run the repository examples or develop the software, clone the source repository:
