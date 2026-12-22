@@ -9,7 +9,7 @@ from ._budget_coefficients import COEFFICIENTS
 
 MIB = 2**20
 POLICIES = {'fast': (1., 500.), 'balanced': (1.5, 2000.), 'quality': (3., 6000.)}
-MODES = ('dense_cpu', 'csr_cpu', 'csr_parallel', 'gpu_index', 'gpu_both')
+MODES = ('dense_cpu', 'csr_cpu', 'csr_parallel', 'gpu_index', 'gpu_both', 'gpu_dense', 'gpu_dense_rank')
 INITIAL_STAGES = {'selected_initial_state', 'indexed_initial', 'initial', 'init_only'}
 
 class ResourceLimitError(RuntimeError):
@@ -53,14 +53,17 @@ def gpu_available():
     return None,None
 
 def estimate(n,d,k,csr_bytes,origin,mode,source_bytes=None):
-    dense=8*n*d;target=dense if mode=='dense_cpu' else csr_bytes
+    dense=8*n*d;target=dense if mode in ('dense_cpu','gpu_dense','gpu_dense_rank') else csr_bytes
     source=max(source_bytes or 0,dense if origin=='dense' else csr_bytes)
     ram=source+3*target+8*n*k+64*d*k+64*n+32*256*k
     vram=(24*d*k+8*d if mode=='gpu_index' else csr_bytes+24*d*k+32*256*k+8*d if mode=='gpu_both' else 0)
+    if mode in ('gpu_dense','gpu_dense_rank'):
+        from ._engine.dense_cuda import estimate_bytes
+        vram=estimate_bytes(n,d,k,mode[4:])
     return int(ram),int(vram)
 
 def auto_budget(n,d,k,rho,init,mode,policy,cap):
-    b='dense' if mode=='dense_cpu' else 'csr'
+    b='dense' if mode in ('dense_cpu','gpu_dense','gpu_dense_rank') else 'csr'
     features=(1., math.log(n/5000), math.log(d/512), math.log(k/64), math.log(max(rho,1e-6)/.1),float(init!='random'))
     log_t=sum(x*y for x,y in zip(COEFFICIENTS[b+':'+policy],features))
     factor,floor=POLICIES[policy]
@@ -79,13 +82,13 @@ def metadata(X,scan=True):
         csr_bytes=16*(nnz if nnz is not None else n*d)+8*(n+1)
     return ('csr' if csr else 'dense',nnz,csr_bytes,storage)
 
-def choose(*,n,d,k,rho,csr_bytes,source_bytes,origin,budget,max_threads,ram,vram,backend,device,parallel_mode,gpu_mode,n_threads,manual_threads=False,guard=False):
+def choose(*,n,d,k,rho,csr_bytes,source_bytes,origin,budget,max_threads,ram,vram,backend,device,parallel_mode,gpu_mode,n_threads,manual_threads=False,guard=False,gpu_block_rows='auto'):
     native='dense_cpu' if origin=='dense' else 'csr_cpu'
     preferred=native if budget<=50 or rho is None else ('csr_cpu' if rho<=.1 else 'dense_cpu')
     if guard: preferred=native
     permitted=[]; rejected=[]
     for mode in MODES:
-        isgpu=mode.startswith('gpu'); dest='dense' if mode=='dense_cpu' else 'csr'
+        isgpu=mode.startswith('gpu'); dest='dense' if mode in ('dense_cpu','gpu_dense','gpu_dense_rank') else 'csr'
         # Auto GPU/parallel remain available explicitly: Pilot 07 never selected either.
         if device=='cuda': allowed=mode=='gpu_'+gpu_mode
         elif device in ('cpu','auto'):
@@ -95,6 +98,9 @@ def choose(*,n,d,k,rho,csr_bytes,source_bytes,origin,budget,max_threads,ram,vram
         if backend in ('dense','csr') and dest!=backend: allowed=False
         if guard and backend in ('auto','native') and dest!=origin: allowed=False
         mem,gmem=estimate(n,d,k,csr_bytes,origin,mode,source_bytes)
+        if allowed and mode in ('gpu_dense','gpu_dense_rank'):
+            from ._engine.block_plan import plan_blocks
+            gmem=plan_blocks(n,d,k,vram,gpu_block_rows,mode[4:])['estimated_vram_bytes']
         if not allowed: reason='not_enabled_by_configuration_or_rule'
         elif mem>ram: reason='estimated_ram_limit'
         elif gmem>vram: reason='estimated_vram_limit'

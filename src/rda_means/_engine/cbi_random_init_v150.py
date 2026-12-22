@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from . import v148_full64 as cbi
 BUDGETS=(5.,50.,500.,1000.,2000.)
 
-def prep_one(X0,center,seeds,mode,initial_precision='f32'):
+def prep_one(X0,center,seeds,mode,initial_precision='f32',ranker=None):
     assert mode in ('random_single','random_partition')
     X=np.ascontiguousarray(X0,np.float64);X32=np.ascontiguousarray(X0,np.float32)
     k=len(center[0]);n=len(X)
@@ -12,10 +12,13 @@ def prep_one(X0,center,seeds,mode,initial_precision='f32'):
         labels=np.ascontiguousarray(np.random.default_rng(int(seeds[0])).integers(k,size=n),np.int32)
     else:
         C=np.ascontiguousarray(center[0],np.float32)
-        scores=X32@C.T
-        scores *= -2.
-        scores += np.einsum('ij,ij->i',C,C)[None,:]
-        labels=np.ascontiguousarray(np.argmin(scores,axis=1),np.int32)
+        if ranker is None:
+            scores=X32@C.T
+            scores *= -2.
+            scores += np.einsum('ij,ij->i',C,C)[None,:]
+            labels=np.ascontiguousarray(np.argmin(scores,axis=1),np.int32)
+        else:
+            labels=ranker.initial(X32,C)
     S,N,XX=cbi.fused_stats(X,labels,k)
     if np.any(N==0):
         for a in np.flatnonzero(N==0):
@@ -48,10 +51,10 @@ def make_initials(X,k,seed,nstarts):
     return cs,ss,initial_ms
 
 
-def run_cbi(X,cc,ss,init_ms,budgets=BUDGETS,mode='two',chunk=256,q=4):
+def run_cbi(X,cc,ss,init_ms,budgets=BUDGETS,mode='two',chunk=256,q=4,*,ranker=None):
     allowed=tuple(x-init_ms for x in budgets if x>init_ms)
     if not allowed:return {x:dict(ready=False,time_ms=np.nan,centers=None,stage='init_late') for x in budgets}
-    opts=dict(chunk=chunk,greedy_sweeps=4,q_greedy=q,qmeta=24,qrepair=16,
+    opts=dict(ranker=ranker,chunk=chunk,greedy_sweeps=4,q_greedy=q,qmeta=24,qrepair=16,
               qrepair_first=(8 if len(cc[0])>=64 else 16),qrepair_second=16,
               proposal_fraction=.55,long_schedule='high',ranking_policy='f64',
               max_reheats=1000,patience=10000,initial_precision='f32',greedy_precision='f32')

@@ -141,7 +141,7 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
              qmeta=24, qrepair=16, proposal_fraction=.55,
              max_reheats=1000, patience=10000, reheat=True, init_mode='batched_exact',
              long_schedule='cyclic', ranking_policy='f64', qrepair_first=None, qrepair_second=None,
-             initial_precision='f32', greedy_precision='f32'):
+             initial_precision='f32', greedy_precision='f32', ranker=None):
     """Returns (events, snapshots, diagnostics), each with measured FIT time.
 
     ``initial_centers`` is a list of two precomputed k-means++ center arrays.
@@ -150,6 +150,8 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
     Long atomic operations may overrun the maximum requested budget; those
     results are NOT mislabeled as achieved within the budget.
     """
+    if ranker is not None and (init_mode != 'random_single' or ranking_policy != 'f64' or greedy_precision != 'f32'):
+        raise ValueError('Dense GPU expects the single-start public ranking policy')
     if ranking_policy not in ('f64','repair32','meta_repair32'): raise ValueError(ranking_policy)
     if initial_precision not in ('f32','f64') or greedy_precision not in ('f32','f64'): raise ValueError('precision')
     qrepair_first = qrepair if qrepair_first is None else int(qrepair_first)
@@ -163,7 +165,11 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
     if long_schedule not in HEATS_AFTER: raise ValueError('Unknown schedule: '+str(long_schedule))
     tick = time.perf_counter()
     elapsed = lambda: (time.perf_counter()-tick)*1000.
-    if init_mode=='legacy':
+    if ranker is not None:
+        from .cbi_random_init_v150 import prep_one
+        (X,X32,XX,L,S,N,Q,order),winner,assigned_sses=prep_one(
+            X0,initial_centers,seeds,init_mode,initial_precision,ranker=ranker)
+    elif init_mode=='legacy':
         states, assigned_sses = [], []
         for C0, seed in zip(initial_centers,seeds):
             _, info = fit_initial(X0,C0,int(seed),sweeps=0,q=q_greedy,
@@ -195,7 +201,8 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
     for ep in range(greedy_sweeps):
         if elapsed() >= deadline: break
         q = min(k,q_greedy)
-        candidates = (_topq_float32(X32,S,N,q) if greedy_precision == 'f32'
+        candidates = (ranker.find(X32,S,N,q,'greedy') if ranker is not None else
+                      _topq_float32(X32,S,N,q) if greedy_precision == 'f32'
                       else _topq_float64(X,S,N,q))
         moved = 0
         for j in range(0,n,chunk):
@@ -213,7 +220,8 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
         best_train = float(cb.mse(X,bestC))
         r = np.random.default_rng(int(seeds[winner])+9193)
         q0=min(k,qmeta)
-        cs = (_topq_float32(X32,S,N,q0) if ranking_policy=='meta_repair32'
+        cs = (ranker.find(X,S,N,q0,'energy') if ranker is not None else
+              _topq_float32(X32,S,N,q0) if ranking_policy=='meta_repair32'
               else cb.candidates(X,S,N,q0))
         ids=np.ascontiguousarray(r.choice(n,min(n,256),replace=False),np.int32)
         picks=np.ascontiguousarray(r.integers(cs.shape[1],size=len(ids)),np.int32)
@@ -226,14 +234,17 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
             if elapsed() >= deadline or stale >= patience: break
             # Restore best state instead of restarting from initial centers.
             L[:],S[:],N[:],Q[:] = best_state
-            C=S/N[:,None]
-            scores=np.einsum('ij,ij->i',C,C)[None,:]-2.*(X@C.T)
-            if ranking_policy=='meta_repair32':
-                cs=_topq_float32(X32,S,N,q0)
-            elif q0<k: cs=np.ascontiguousarray(np.argpartition(scores,q0-1,axis=1)[:,:q0],np.int32)
-            else: cs=np.ascontiguousarray(np.argsort(scores,axis=1),np.int32)
-            two=np.partition(scores,1,axis=1)[:,:2]
-            margin=two[:,1]-two[:,0]
+            if ranker is not None:
+                cs,margin=ranker.find(X,S,N,q0,'proposal')
+            else:
+                C=S/N[:,None]
+                scores=np.einsum('ij,ij->i',C,C)[None,:]-2.*(X@C.T)
+                if ranking_policy=='meta_repair32':
+                    cs=_topq_float32(X32,S,N,q0)
+                elif q0<k: cs=np.ascontiguousarray(np.argpartition(scores,q0-1,axis=1)[:,:q0],np.int32)
+                else: cs=np.ascontiguousarray(np.argsort(scores,axis=1),np.int32)
+                two=np.partition(scores,1,axis=1)[:,:2]
+                margin=two[:,1]-two[:,0]
             scale=max(float(np.quantile(margin,.25)),1e-9)
             weights=np.exp(-margin/scale)
             prob=.3/n+.7*weights/max(float(weights.sum()),1e-300)
@@ -248,7 +259,8 @@ def fit_path(X0, initial_centers, seeds, budgets=BUDGETS_MS, *,
             for rr in range(2):
                 if elapsed() >= deadline: break
                 q_this = qrepair_first if rr == 0 else qrepair_second
-                repair = (_topq_float32(X32,S,N,min(k,q_this)) if ranking_policy!='f64'
+                repair = (ranker.find(X,S,N,min(k,q_this),'repair') if ranker is not None else
+                          _topq_float32(X32,S,N,min(k,q_this)) if ranking_policy!='f64'
                           else cb.candidates(X,S,N,min(k,q_this)))
                 for j in range(0,n,chunk):
                     if elapsed() >= deadline: break

@@ -25,7 +25,7 @@ class BudgetExceededError(RuntimeError):
     """No trained snapshot was completed within the specified budget."""
 
 class RDAMeans:
-    """Time-budgeted CPU RDA on dense arrays or canonical scipy CSR matrices.
+    """Time-budgeted RDA with CPU and explicit hybrid CUDA paths.
 
     warmup=True runs two 2-second warmup invocations outside fit timing, as in
     the research worker. Actual wall time may exceed the requested budget.
@@ -33,7 +33,8 @@ class RDAMeans:
     Validation and post-fit prediction/scoring are outside kernel timing.
     """
     def __init__(self, n_clusters=8, *, init='k-means++', random_state=961501,
-                 time_budget_ms=1000, n_threads=1, warmup=True, device="cpu", gpu_mode="index", parallel_mode="native"):
+                 time_budget_ms=1000, n_threads=1, warmup=True, device="cpu", gpu_mode="index", parallel_mode="native",
+                 gpu_block_rows='auto', gpu_budget_bytes=None):
         self.n_clusters = n_clusters
         self.init = init
         self.random_state = random_state
@@ -43,6 +44,8 @@ class RDAMeans:
         self.device = device
         self.gpu_mode = gpu_mode
         self.parallel_mode = parallel_mode
+        self.gpu_block_rows = gpu_block_rows
+        self.gpu_budget_bytes = gpu_budget_bytes
 
     def _input(self, X, *, training=False):
         if sparse.issparse(X):
@@ -70,14 +73,14 @@ class RDAMeans:
         if self.init not in ('random','k-means++','kmeans++'):
             raise ValueError('init must be random or k-means++')
         X = self._input(X, training=True)
-        if self.device not in ("cpu", "cuda") or self.gpu_mode not in ("index", "both"):
-            raise ValueError("device=cpu/cuda; gpu_mode=index/both")
+        if self.device not in ("cpu", "cuda") or self.gpu_mode not in ("index", "both", "dense", "dense_rank"):
+            raise ValueError("device=cpu/cuda; gpu_mode=index/both/dense/dense_rank")
         if self.parallel_mode not in ("native", "indexed"):
             raise ValueError("parallel_mode=native/indexed")
         if self.parallel_mode == "indexed" and (self.device != "cpu" or not sparse.issparse(X)):
             raise NotImplementedError("Indexed CPU parallelism supports CSR on CPU only")
-        if self.device == "cuda" and not sparse.issparse(X):
-            raise NotImplementedError("The CUDA hybrid engine supports native CSR only")
+        if self.device == 'cuda' and (self.gpu_mode in ('dense','dense_rank')) == sparse.issparse(X):
+            raise ValueError('Use dense/dense_rank for dense CUDA and index/both for CSR CUDA')
         budgets = tuple(sorted(set(map(float, checkpoints if checkpoints is not None else [self.time_budget_ms]))))
         if not budgets or not all(np.isfinite(b) and b > 0 for b in budgets):
             raise ValueError('Positive finite budgets required')
@@ -88,7 +91,11 @@ class RDAMeans:
             self.gpu_profile_ = None
             self.parallel_profile_ = None
             patch = None
-            if self.device == 'cuda':
+            ranker = None
+            if self.device == 'cuda' and not sparse.issparse(X):
+                from ._engine.dense_cuda import DenseCandidates
+                ranker = DenseCandidates(self.gpu_mode, block_rows=self.gpu_block_rows, budget_bytes=self.gpu_budget_bytes)
+            elif self.device == 'cuda':
                 from ._engine import rda_v154_init_shared as engine
                 from ._engine.rda_gpu_phase1 import GPUParallelPatch
                 patch = GPUParallelPatch(engine, index_gpu=True, candidate_gpu=self.gpu_mode == 'both')
@@ -99,6 +106,12 @@ class RDAMeans:
                 from ._engine.rda_v1603_parallel import ParallelPatch
                 patch = ParallelPatch(engine, self.n_threads)
             def run(bs):
+                if ranker is not None:
+                    ranker.reset()
+                    try:
+                        return fit_rda(X,self.n_clusters,self.random_state,kind,bs,ranker=ranker)
+                    finally:
+                        ranker.cp.cuda.get_current_stream().synchronize()
                 if patch: patch.activate()
                 try:
                     return fit_rda(X, self.n_clusters, self.random_state, kind, bs)
@@ -120,6 +133,8 @@ class RDAMeans:
             if patch:
                 if self.device == "cuda": self.gpu_profile_ = patch.report()
                 else: self.parallel_profile_ = patch.report()
+            if ranker is not None:
+                self.gpu_profile_ = ranker.report()
             self.checkpoints_ = states
             s = states[budgets[-1]]
             if not s['ready'] or s['centers'] is None or s['time_ms'] > budgets[-1] + 1e-8:

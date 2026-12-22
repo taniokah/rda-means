@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2 — dense GPU scoring and memory-aware block sizing
+
+- Add explicit CUDA modes `dense` for scoring and `dense_rank` for scoring and selected ranking stages. CPU retains sequential relocation and annealing decisions.
+- Set `gpu_block_rows="auto"` by default for dense GPU runs. A positive integer caps rows per block. The planner considers resident and streamed input and respects the working-memory budget.
+- Record the initial plan and the effective block size, transfers, matrix products and allocation retries. Preserve the CPU default and existing CSR modes.
+- Add a [paired fixed-work evaluation](release_validation/v042/README.md) and CPU and CUDA regression tests.
+
+
 ## 0.4.1 — resource-aware automatic configuration
 - Promote the validated 0.4.1rc1 to 0.4.1; change version metadata only in Python package code.
 - Three opt-in policies with automatic time budgets, conservative resource estimates and execution reports. Existing defaults remain unchanged.

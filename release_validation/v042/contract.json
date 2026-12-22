@@ -1,0 +1,27 @@
+{
+ "version": "0.4.2",
+ "pilot": false,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "python": "3.13.18",
+ "numpy": "2.4.6",
+ "cupy": "14.0.1",
+ "sklearn": "1.6.1",
+ "numba": "0.64.0",
+ "runtime": 13000,
+ "driver": 13000,
+ "threads": 1,
+ "methods": {
+  "cpu": null,
+  "rank4096": 4096,
+  "rank8192": 8192,
+  "rank_auto": "auto"
+ },
+ "reps": 4,
+ "reheats": 20,
+ "groups": 150,
+ "files": {
+  "auto_blocks.py": "c928aa9098c2148bef3a52ac083ca35a93c38d15e152f75f4d387c5aec63f2f4",
+  "dense_benchmark.py": "75c4a254f6220d0ada5571179ce0f5ba07363eb0d6e9ee8f91cd8f69aa30d441",
+  "cpu_reference.csv": "05104e6dc15f2e3ee232cef0dc32d5a4ad4a1807df261e7570fa1042f63cbec4"
+ }
+}

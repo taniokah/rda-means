@@ -39,15 +39,19 @@ def test_timeout():
 def test_parallel_csr():
     import numba
     if numba.config.NUMBA_NUM_THREADS < 2: pytest.skip('2 CPU threads required')
-    rng=np.random.default_rng(961501)
-    X=sparse.csr_matrix(rng.normal(size=(180,12)))
+    # A 12-column index can finish on one TBB worker before another
+    # receives work. Exercise a wide CSR index with ~12 entries per row.
+    X=sparse.random(180,4096,density=12/4096,format='csr',random_state=961501)
     m=RDAMeans(6,parallel_mode='indexed',n_threads=2,time_budget_ms=500,warmup=True).fit(X)
     assert m.parallel_profile_['parallel_index_calls']>0
     assert len(m.parallel_profile_['index_unique_worker_ids'])>1
     assert np.isfinite(m.mse_)
 
-def test_cuda_dense_rejected():
-    with pytest.raises(NotImplementedError):RDAMeans(2,device='cuda').fit(np.eye(5))
+def test_dense_cuda_requires_device(monkeypatch):
+    from rda_means import _auto, ResourceLimitError
+    monkeypatch.setattr(_auto, 'gpu_available', lambda: (None, None))
+    with pytest.raises(ResourceLimitError, match='CUDA requested'):
+        RDAMeans(2, device='cuda').fit(np.eye(5))
 
 def test_parallel_dense_rejected():
     with pytest.raises(NotImplementedError):RDAMeans(2,parallel_mode='indexed').fit(np.eye(5))

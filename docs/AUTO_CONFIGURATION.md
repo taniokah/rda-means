@@ -1,10 +1,6 @@
-# Resource-aware configuration (0.4.1)
+# Resource-aware configuration (0.4.2)
 
-**Version 0.4.1.** All 19 `_engine/*.py` files and
-`benchmark.py` are byte-identical to the Pilot 07 v0.4.0 source contract. The
-public adapter adds selection, timing observations and reports. The original
-constructor defaults remain unchanged; the old benchmark remains a v0.4.0
-historical reproduction, not a benchmark of automatic mode.
+The CPU selection policies introduced in 0.4.1 remain in effect. Explicit dense GPU execution now includes per-fit [block planning](API.md#dense-cuda-block-planning). The historical benchmark continues to target 0.4.0.
 
 ```python
 from rda_means import RDAMeans
@@ -23,7 +19,7 @@ print(m.get_execution_report())
 | Setting | Behavior |
 |---|---|
 | `backend` | `native` (legacy default), `auto`, `dense`, `csr`; automatic/forced conversion is explicit opt-in. |
-| `device` | `cpu` (legacy default), `cuda` (`gpu` alias in new adapter), `auto`. Auto uses CPU only in this version: Pilot 07 selected no GPU/CSR-parallel modes. The GPU is not probed in auto. Explicit CUDA still uses the CSR hybrid engine. |
+| `device` | `cpu` (legacy default), `cuda` (`gpu` alias in new adapter), `auto`. Auto uses CPU only in this version: Pilot 07 selected no GPU/CSR-parallel modes. The GPU is not probed in auto. For CUDA, choose a compatible dense or CSR mode. |
 | `max_threads` | Positive integer upper bound or `auto`. In automatic selection, omitted/auto means floor(75% of detected CPU capacity), at least 1. Explicit cap is clipped to detected capacity. Native/forced manual mode preserves `n_threads` unless `max_threads='auto'`. |
 | `max_memory_mb` | Positive number in MiB or `auto`. Automatic/limited path uses at most 70% of detected free RAM, further capped by the user limit; if detection fails, conservative 512 MiB estimate. |
 | `max_gpu_memory_mb` | Positive number in MiB or `auto`; explicit CUDA uses at most 70% of detected free VRAM and the smaller user/pool cap. The CuPy default memory pool cap is temporarily set and restored. Other GPU allocations are not controlled. |
@@ -31,7 +27,7 @@ print(m.get_execution_report())
 | `policy` | `fast`, `balanced` (default), `quality`. Affects automatic time budgets only. Does not alter annealing, reheating or stopping conditions. |
 | `max_time_budget_ms` | Positive auto-time cap (default 60,000 ms); explicit numeric budgets are not silently capped. |
 
-For explicit GPU execution use `RDAMeans(..., backend='csr', device='cuda',
+For dense GPU execution use `RDAMeans(backend="dense", device="cuda", gpu_mode="dense_rank", gpu_block_rows="auto")`. For CSR use `RDAMeans(..., backend='csr', device='cuda',
 gpu_mode='index' or 'both', n_threads=1)`; the existing `parallel_mode='indexed'`
 CPU CSR mode remains available. GPU use is not required for auto. No new
 runtime dependencies are introduced. Linux cgroup v2/affinity detection is used

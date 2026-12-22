@@ -6,9 +6,21 @@
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模拟退火）：在给定时间预算下，利用精确的目标函数变化量、逐点迁移和退火进行 k-means 类聚类。统一的 Python API 支持稠密数组和 CSR 稀疏矩阵。实验性的倒排索引 CPU 并行及 CUDA 混合实现加速索引构建与候选筛选，迁移仍按顺序执行。
+
+**v0.4.2 支持根据显存自动选择稠密矩阵的分块行数。** 对稠密矩阵 `X` 显式启用 CUDA 后，程序在估计的显存预算内尽量减少分块数。可用 `gpu_block_rows=4096` 设置上限。默认使用 CPU。GPU 运行需要兼容的 CUDA 环境和 CuPy。
+
+```python
+from rda_means import RDAMeans
+
+model = RDAMeans(32, backend="dense", device="cuda", gpu_mode="dense_rank",
+                 gpu_block_rows="auto", time_budget_ms=5000).fit(X)
+print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
+```
+
+[更新说明](RELEASE_NOTES_v0.4.2_CN.md) · [GPU 验证](release_validation/v042/README.md)
 
 **v0.4.1：面向资源约束的自动配置。** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
 
@@ -54,13 +66,11 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 
 ## 本地安装
 
-Python >=3.10；经过基准测试验证的平台为 Linux/Colab。从 [PyPI](https://pypi.org/project/rda-means/) 安装核心包：
+使用 Python 3.10 或更高版本，可通过 GitHub 的 v0.4.2 标签安装。
 
 ```bash
-python -m pip install rda-means
+python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
 ```
-
-为保证可复现性，使用 `python -m pip install rda-means==0.4.1`。RC 版本已在 Colab（Python 3.13）验证，正式版本不改变学习核心。
 
 要运行仓库示例或开发软件，请克隆源码仓库：
 
@@ -123,9 +133,9 @@ Demo 是有限的迭代上限搜索演示，不是各方法最优性能的排名
 
 原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。请使用 [CITATION.cff](CITATION.cff) 引用准确的软件版本。v0.4.0 已存档至 Zenodo：[版本 DOI](https://doi.org/10.5281/zenodo.25108293)；[概念 DOI（所有版本）](https://doi.org/10.5281/zenodo.25108292)。
 
-**当前版本（v0.4.1）。** 请引用 [CITATION.cff](CITATION.cff) 和[对应版本的 GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)。目前尚未确认 v0.4.1 的 Zenodo 版本专属 DOI。概念 DOI 涵盖所有版本，不应视为 v0.4.1 的专属 DOI。
+**当前版本（v0.4.2）。** 请引用 [CITATION.cff](CITATION.cff) 和[对应版本的 GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.2)。目前尚未确认 v0.4.2 的 Zenodo 版本专属 DOI。概念 DOI 涵盖所有版本，不应视为 v0.4.2 的专属 DOI。
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.1. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.1>.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
 
 **历史版本（v0.4.0）。**
 

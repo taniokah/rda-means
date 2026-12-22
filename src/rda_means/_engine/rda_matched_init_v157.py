@@ -23,7 +23,7 @@ def hash_centers(C):
     return hashlib.sha256(np.ascontiguousarray(C,dtype=np.float64).tobytes()).hexdigest()
 
 
-def fit_rda(X,k,seed,kind,budgets):
+def fit_rda(X,k,seed,kind,budgets,*,ranker=None):
     """Return RDA snapshots; initialization always INCLUDED in reported elapsed time."""
     if sparse.issparse(X):
         if not sparse.isspmatrix_csr(X):raise TypeError('RDA sparse requires CSR')
@@ -35,5 +35,5 @@ def fit_rda(X,k,seed,kind,budgets):
     C=shared_centers(X,k,seed,kind)
     initial_ms=(time.perf_counter()-t0)*1000.
     return run_cbi(np.ascontiguousarray(X),[np.ascontiguousarray(C,np.float32)],
-                   [int(seed)*193],initial_ms,budgets=budgets,mode='one')
+                   [int(seed)*193],initial_ms,budgets=budgets,mode='one',ranker=ranker)
 

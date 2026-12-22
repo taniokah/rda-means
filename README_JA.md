@@ -6,9 +6,21 @@
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐次移動・差分更新・焼きなまし）。Dense/CSR、CPU、実験的CSR並列・CUDAハイブリッドを1つのPython APIで利用できます。
+
+**v0.4.2 は密行列のGPU処理でブロック行数を自動調整します。** 密行列 `X` に対して CUDA を明示的に指定すると、推定メモリ予算の範囲でブロック数を最小化します。`gpu_block_rows=4096` のように上限を指定できます。既定はCPUです。GPUを使うには互換性のあるCUDA環境とCuPyが必要です。
+
+```python
+from rda_means import RDAMeans
+
+model = RDAMeans(32, backend="dense", device="cuda", gpu_mode="dense_rank",
+                 gpu_block_rows="auto", time_budget_ms=5000).fit(X)
+print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
+```
+
+[使い方](DENSE_GPU_JA.md) · [変更点](RELEASE_NOTES_v0.4.2_JA.md) · [実機検証](release_validation/v042/README.md)
 
 **v0.4.1：計算資源制約付き自動設定。** 従来の学習エンジンと手動設定の初期値を維持します。自動設定を明示的に有効化すると、推定資源上限内でDense/CSR、CPUスレッド数、時間予算を選択します。自動設定の標準ポリシーは `balanced` です。[API](docs/API.md) · [自動設定の仕様](docs/AUTO_CONFIGURATION.md) · [検証結果](release_validation/v041/README.md)。
 
@@ -53,13 +65,11 @@ READMEはブラウザのページ翻訳機能（例：[Chromeの翻訳機能](ht
 
 ## インストール
 
-Python 3.10以上。比較実験の対象環境はLinux/Colabです。[PyPI](https://pypi.org/project/rda-means/)からライブラリをインストールできます。
+Python 3.10 以上で GitHub の v0.4.2 タグを指定してインストールできます。
 
 ```bash
-python -m pip install rda-means
+python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
 ```
-
-再現性を確保するには `python -m pip install rda-means==0.4.1` を使用してください。Colab（Python 3.13）で検証したRC版から学習エンジンを変更せず正式版に移行します。
 
 リポジトリのサンプルや開発環境を利用する場合は、GitHubからソースを取得します。
 
@@ -119,9 +129,9 @@ Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基
 
 オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。v0.4.0はZenodoに登録されています。[バージョン固有DOI](https://doi.org/10.5281/zenodo.25108293)・[全バージョン共通DOI](https://doi.org/10.5281/zenodo.25108292)。
 
-**現行版（v0.4.1）。** [CITATION.cff](CITATION.cff) と[バージョン別GitHubリリース](https://github.com/taniokah/rda-means/releases/tag/v0.4.1)を引用してください。v0.4.1のZenodoバージョン固有DOIは現時点で未確認です。全バージョン共通DOIはv0.4.1固有のDOIではありません。
+**現行版（v0.4.2）。** [CITATION.cff](CITATION.cff) と[バージョン別GitHubリリース](https://github.com/taniokah/rda-means/releases/tag/v0.4.2)を引用してください。v0.4.2のZenodoバージョン固有DOIは現時点で未確認です。全バージョン共通DOIはv0.4.2固有のDOIではありません。
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.1. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.1>.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
 
 **旧版（v0.4.0）。**
 

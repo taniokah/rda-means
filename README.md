@@ -6,9 +6,21 @@
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
+
+**v0.4.2 adds memory-aware blocking for dense GPU execution.** Given a dense matrix `X`, request CUDA explicitly. The planner chooses the fewest blocks estimated to fit. Set `gpu_block_rows=4096` to cap the block size. CPU remains the default. GPU execution requires compatible CUDA and CuPy.
+
+```python
+from rda_means import RDAMeans
+
+model = RDAMeans(32, backend="dense", device="cuda", gpu_mode="dense_rank",
+                 gpu_block_rows="auto", time_budget_ms=5000).fit(X)
+print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
+```
+
+[Release notes](RELEASE_NOTES_v0.4.2.md) · [GPU validation](release_validation/v042/README.md)
 
 **Version 0.4.1 — resource-aware automatic configuration.** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
 
@@ -53,13 +65,11 @@ Use your browser's page translation (e.g. [Chrome translation](https://support.g
 
 ## Install locally
 
-Python >=3.10; Linux/Colab is the verified benchmark platform. Install the core package from [PyPI](https://pypi.org/project/rda-means/):
+Python 3.10 or later. To install the source at the v0.4.2 GitHub tag, run the following command.
 
 ```bash
-python -m pip install rda-means
+python -m pip install "git+https://github.com/taniokah/rda-means.git@v0.4.2"
 ```
-
-For reproducibility, use `python -m pip install rda-means==0.4.1`. The RC wheel was validated in Colab (Python 3.13); this version promotes that code without changing the learning engines.
 
 To run the repository examples or develop the software, clone the source repository:
 
@@ -122,9 +132,9 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
 
-**Current release (v0.4.1).** Cite [CITATION.cff](CITATION.cff) and the [versioned GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.1). The Zenodo version-specific DOI for v0.4.1 is not yet verified here. The concept DOI covers all versions and must not be treated as the v0.4.1-specific DOI.
+**Current release (v0.4.2).** Cite [CITATION.cff](CITATION.cff) and the [versioned GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.2). The Zenodo version-specific DOI for v0.4.2 is not yet verified here. The concept DOI covers all versions and must not be treated as the v0.4.2-specific DOI.
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.1. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.1>.
+> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
 
 **Historical release (v0.4.0).**
 

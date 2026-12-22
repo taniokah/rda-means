@@ -1,0 +1,10 @@
+{
+  "groups": 150,
+  "runs": 2400,
+  "gpu_runs": 1800,
+  "mismatch_groups": 0,
+  "reference_mismatches": 0,
+  "retry_runs": 0,
+  "auto_multi_block_runs": 0,
+  "status": "verified"
+}
