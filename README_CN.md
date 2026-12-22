@@ -54,6 +54,8 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Español (ES) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_ES.ipynb) |
+| Français (FR) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_FR.ipynb) |
 | Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 以手写数字为例，学习簇中心可视化、改变簇的数量和聚类评价，并与 Lloyd、Elkan、MiniBatchKMeans 及可选的官方 e-means 比较。可选的 CPU 和 GPU 比较篇使用 v0.4.0 现有基准测试，在稠密和稀疏数据上比较其他方法。基础篇仅需 CPU 和 PyPI，无需 ZIP 或 Google Drive。附加比较默认关闭。
@@ -61,7 +63,7 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 <a id="other-languages"></a>
 ### 其他语言
 
-可通过浏览器的网页翻译功能（例如 [Chrome 翻译](https://support.google.com/chrome/answer/173424?hl=zh-Hans)）阅读其他语言的 README。若要在 Colab 中学习，可打开上面的 **Other languages** Notebook，选择目标语言并明确启用翻译。该工具通过第三方 `deep-translator` 库将公开的 Markdown 说明文本发送给外部 Google 翻译服务，不发送代码、数据集或实验结果用于翻译。需要网络连接；服务可能不可用，部分文本可能保留原文。请核对机器翻译后再使用。各语言版本共用代码、参数名称、CSV 列名和技术输出。英文、日文和简体中文版本无需翻译服务。
+在 Colab 中打开 **Other languages**，选择 CPU 运行环境，填写 `fr` 或 `es` 等语言代码并运行所有单元。默认为西班牙语（`es`）。西班牙语和法语优先使用匹配的内置译文。其他语言或指定模型模式使用 [M2M100 INT8](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) 和 CTranslate2 在 CPU 上翻译。首次下载模型约 496 MB。正文不发送到外部翻译服务。代码和链接保持不变。含保留英文片段的文件标记为 `PARTIAL`。使用前请核对术语。README 可用浏览器的网页翻译功能阅读。
 
 
 ## 本地安装
@@ -131,11 +133,13 @@ Demo 是有限的迭代上限搜索演示，不是各方法最优性能的排名
 
 ## 许可证和引用
 
-原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。请使用 [CITATION.cff](CITATION.cff) 引用准确的软件版本。v0.4.0 已存档至 Zenodo：[版本 DOI](https://doi.org/10.5281/zenodo.25108293)；[概念 DOI（所有版本）](https://doi.org/10.5281/zenodo.25108292)。
+原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。
 
-**当前版本（v0.4.2）。** 请引用 [CITATION.cff](CITATION.cff) 和[对应版本的 GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.2)。目前尚未确认 v0.4.2 的 Zenodo 版本专属 DOI。概念 DOI 涵盖所有版本，不应视为 v0.4.2 的专属 DOI。
+**当前版本（v0.4.2）**
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
+引用此版本时，请使用[版本专属 DOI](https://doi.org/10.5281/zenodo.25193976)。 [GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.2) · [CITATION.cff](CITATION.cff) · [所有版本的概念 DOI](https://doi.org/10.5281/zenodo.25108292)
+
+> Tanioka, H. (2026). *RDA-means: Relocation with Delta Updates and Annealing* (v0.4.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25193976>.
 
 **历史版本（v0.4.0）。**
 

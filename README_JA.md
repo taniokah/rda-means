@@ -54,6 +54,8 @@ Quickstartの基本編と密行列のGPU実習は **v0.4.2** を使用します�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Español (ES) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_ES.ipynb) |
+| Français (FR) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_FR.ipynb) |
 | Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 手書き数字を使ってクラスタリングを学びましょう。クラスタ重心の可視化、クラスタ数の変更、評価、Lloyd・Elkan・MiniBatchKMeans・任意の公式e-meansとの比較を体験できます。任意のCPU・GPU比較編では、既存のv0.4.0比較実験環境を使って密行列・疎行列に対する追加の手法を比較します。基本編はCPUとPyPIだけで実行でき、ZIPやGoogle Driveは不要です。追加の比較編は初期値OFFです。
@@ -61,7 +63,7 @@ Quickstartの基本編と密行列のGPU実習は **v0.4.2** を使用します�
 <a id="other-languages"></a>
 ### その他の言語
 
-READMEはブラウザのページ翻訳機能（例：[Chromeの翻訳機能](https://support.google.com/chrome/answer/173424?hl=ja)）で任意の対応言語に翻訳できます。Colabで学習する場合は上の **Other languages** から翻訳用Notebookを開き、翻訳先の言語を指定し、翻訳を明示的に有効にしてください。外部サービス（サードパーティーの `deep-translator` を通じたGoogle翻訳）に送信するのは公開済みの説明用Markdownだけで、コード、データ、実験結果は翻訳に送信しません。ネット接続が必要で、サービスが利用できない場合や訳されない箇所もあります。機械翻訳の内容は確認してから利用してください。コード、設定名、CSV列名、技術的な出力は全言語共通です。英語・日本語・中国語（簡体字）版には翻訳サービスは不要です。
+Colabで **Other languages** を開き、CPUランタイムで `fr` や `es` などの言語コードを指定して全セルを実行します。既定はスペイン語（`es`）です。英語原文が対応していればスペイン語とフランス語には内蔵訳を使用します。ほかの言語やモデル指定時は [M2M100 INT8](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) と CTranslate2 でCPU翻訳します。初回のモデル取得は約496 MBです。教材の本文は外部翻訳サービスに送信しません。コードとリンクを保持し、未翻訳の候補があれば `PARTIAL` と表示します。専門用語は利用前に確認してください。READMEはブラウザのページ翻訳も利用できます。
 
 ## インストール
 
@@ -127,11 +129,13 @@ Gaussian（Dense）と人工CSR、k-means++初期化。v0.3.3のA100実験に基
 
 ## ライセンス・引用
 
-オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。[CITATION.cff](CITATION.cff)に記載された正確なバージョンを引用してください。v0.4.0はZenodoに登録されています。[バージョン固有DOI](https://doi.org/10.5281/zenodo.25108293)・[全バージョン共通DOI](https://doi.org/10.5281/zenodo.25108292)。
+オリジナルの実装と付属文書は[MIT License](LICENSE)に基づき配布します。外部ライブラリ・データセットには各利用条件が適用されます。[NOTICE](NOTICE.md)と[依存関係一覧](docs/THIRD_PARTY_REVIEW.md)を参照してください。
 
-**現行版（v0.4.2）。** [CITATION.cff](CITATION.cff) と[バージョン別GitHubリリース](https://github.com/taniokah/rda-means/releases/tag/v0.4.2)を引用してください。v0.4.2のZenodoバージョン固有DOIは現時点で未確認です。全バージョン共通DOIはv0.4.2固有のDOIではありません。
+**現行版（v0.4.2）**
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
+この版を使用した場合は[バージョン固有のDOI](https://doi.org/10.5281/zenodo.25193976)を引用してください。 [GitHubリリース](https://github.com/taniokah/rda-means/releases/tag/v0.4.2) · [CITATION.cff](CITATION.cff) · [全バージョン共通のDOI](https://doi.org/10.5281/zenodo.25108292)
+
+> Tanioka, H. (2026). *RDA-means: Relocation with Delta Updates and Annealing* (v0.4.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25193976>.
 
 **旧版（v0.4.0）。**
 

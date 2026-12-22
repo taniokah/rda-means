@@ -54,6 +54,8 @@ The Quickstarts use **v0.4.2** for the basic tutorial and dense GPU example. You
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
+| Español (ES) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_ES.ipynb) |
+| Français (FR) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_FR.ipynb) |
 | Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 Learn clustering with handwritten digits: visualize cluster centers, change the number of clusters, evaluate results and compare RDA-means with Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections compare additional methods on dense and sparse data using the existing v0.4.0 benchmark. The basic section needs only a CPU and PyPI; no ZIP or Google Drive is required. Additional comparisons are off by default.
@@ -61,7 +63,7 @@ Learn clustering with handwritten digits: visualize cluster centers, change the 
 <a id="other-languages"></a>
 ### Other languages
 
-Use your browser's page translation (e.g. [Chrome translation](https://support.google.com/chrome/answer/173424)) to read this README in another language. For Colab, use the **Other languages** notebook above to create a translated copy of the English Quickstart. Select a target language and explicitly enable translation. It sends only public explanatory Markdown to an external Google Translate service through the third-party `deep-translator` library; no code, datasets or results are sent to translation. It requires Internet access, may be unavailable, and may leave untranslated passages. Review machine-translated explanations before use. Code, parameter names, CSV columns and technical output are shared across all languages. The English, Japanese and Simplified Chinese editions work without translation services.
+Choose **Other languages** to translate the English Quickstart locally on a CPU. Set a language code such as `fr` or `es`, then run all cells. Spanish (`es`, default) and French (`fr`) use prepared translations when the English source matches. Other targets and explicit model mode use [M2M100 INT8](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) with CTranslate2. The initial model download is about 496 MB. The notebook retrieves public files and keeps the translation on the CPU. Code cells and links are preserved. Review technical wording and any fragments flagged as `PARTIAL`. For the README, you can use your browser’s page translation.
 
 ## Install locally
 
@@ -130,11 +132,13 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 ## License and citation
 
-Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
+Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md).
 
-**Current release (v0.4.2).** Cite [CITATION.cff](CITATION.cff) and the [versioned GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.2). The Zenodo version-specific DOI for v0.4.2 is not yet verified here. The concept DOI covers all versions and must not be treated as the v0.4.2-specific DOI.
+**Current release (v0.4.2)**
 
-> Hiroki Tanioka. RDA-means: Relocation with Delta Updates and Annealing. Version 0.4.2. Research software, 2026. <https://github.com/taniokah/rda-means/releases/tag/v0.4.2>.
+Cite [the archived software](https://doi.org/10.5281/zenodo.25193976). [GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.2) · [CITATION.cff](CITATION.cff) · [All versions](https://doi.org/10.5281/zenodo.25108292)
+
+> Tanioka, H. (2026). *RDA-means: Relocation with Delta Updates and Annealing* (v0.4.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25193976>.
 
 **Historical release (v0.4.0).**
 

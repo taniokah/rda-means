@@ -4,6 +4,7 @@ title: "RDA-means: Relocation with Delta Updates and Annealing"
 type: software
 version: "0.4.2"
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25193976"
 url: https://github.com/taniokah/rda-means/releases/tag/v0.4.2
 repository-code: https://github.com/taniokah/rda-means
 license: MIT
