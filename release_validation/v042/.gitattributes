@@ -1,0 +1,4 @@
+# Preserve the exact verification inputs used by the reference environment.
+cpu_reference.csv -text whitespace=cr-at-eol
+auto_blocks.py text eol=lf
+dense_benchmark.py text eol=lf
