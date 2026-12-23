@@ -1,14 +1,18 @@
 # RDA-means — 简体中文
 
+[复现实验](benchmarks/paper/README.md) · [CPU 示例](notebooks/RDA_means_Paper_CPU_v043.ipynb)
+
 [English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
 
 <p align="center">
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.3](https://img.shields.io/badge/version-0.4.3-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing（逐点迁移、增量更新与模拟退火）：在给定时间预算下，利用精确的目标函数变化量、逐点迁移和退火进行 k-means 类聚类。统一的 Python API 支持稠密数组和 CSR 稀疏矩阵。实验性的倒排索引 CPU 并行及 CUDA 混合实现加速索引构建与候选筛选，迁移仍按顺序执行。
+
+**v0.4.3 自动选择 CPU 稀疏倒排索引。** 在默认 CPU 路径上，对非负 CSR 数据，聚类数达到 128 时使用连续存储，否则使用链表。设置 `csr_index="linked"` 可保留原有的索引结构。[参数说明](docs/API.md#cpu-csr-index) · [实验结果](release_validation/v043/README.md)
 
 **v0.4.2 支持根据显存自动选择稠密矩阵的分块行数。** 对稠密矩阵 `X` 显式启用 CUDA 后，程序在估计的显存预算内尽量减少分块数。可用 `gpu_block_rows=4096` 设置上限。默认使用 CPU。GPU 运行需要兼容的 CUDA 环境和 CuPy。
 
@@ -22,7 +26,7 @@ print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
 
 [更新说明](RELEASE_NOTES_v0.4.2_CN.md) · [GPU 验证](release_validation/v042/README.md)
 
-**基于资源限制的自动配置（自 v0.4.1 引入）** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
+**v0.4.1：面向资源约束的自动配置。** 保留原有学习核心与手动默认设置。显式启用自动配置后，可在估计的资源上限内选择 Dense/CSR、CPU 线程数和时间预算。自动配置的默认策略为 `balanced`。[API](docs/API.md) · [自动配置说明](docs/AUTO_CONFIGURATION.md) · [验证结果](release_validation/v041/README.md)。
 
 ```python
 from sklearn.datasets import load_digits
@@ -45,7 +49,7 @@ print(model.get_execution_report())
 
 Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标（共 162/162；Intel Xeon、2 个可用线程、Tesla T4）。参考结果来自所选配置的 60 秒预算，并不保证未知数据的精度。本版本自动选择 CPU；CSR 并行 CPU 和 CUDA 混合模式可手动指定。时间预算并非严格的实际运行时间上限，内存上限为估计值。显式数值时间预算优先于策略，自动时间上限（默认 60 秒）可覆盖名义下限。
 
-快速入门基础篇和稠密矩阵 GPU 示例使用 **v0.4.2**。在 CPU 上也可以估计分块数。为复现以往的实验，可选的 CPU 和 GPU 比较以及统一基准测试仍使用 v0.4.0。
+快速入门基础篇使用 0.4.1；可选 CPU/GPU 比较篇及历史基准测试复现 0.4.0。
 
 ## 快速入门：手写数字聚类
 
@@ -54,8 +58,6 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
-| Español (ES) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_ES.ipynb) |
-| Français (FR) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_FR.ipynb) |
 | Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 以手写数字为例，学习簇中心可视化、改变簇的数量和聚类评价，并与 Lloyd、Elkan、MiniBatchKMeans 及可选的官方 e-means 比较。可选的 CPU 和 GPU 比较篇使用 v0.4.0 现有基准测试，在稠密和稀疏数据上比较其他方法。基础篇仅需 CPU 和 PyPI，无需 ZIP 或 Google Drive。附加比较默认关闭。
@@ -63,15 +65,15 @@ Pilot 08 最终验证中，每种策略均有 54/54 个条件达到相应目标�
 <a id="other-languages"></a>
 ### 其他语言
 
-在 Colab 中打开 **Other languages**，选择 CPU 运行环境，填写 `fr` 或 `es` 等语言代码并运行所有单元。默认为西班牙语（`es`）。西班牙语和法语优先使用匹配的内置译文。其他语言或指定模型模式使用 [M2M100 INT8](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) 和 CTranslate2 在 CPU 上翻译。首次下载模型约 496 MB。正文不发送到外部翻译服务。代码和链接保持不变。含保留英文片段的文件标记为 `PARTIAL`。使用前请核对术语。README 可用浏览器的网页翻译功能阅读。
+可通过浏览器的网页翻译功能（例如 [Chrome 翻译](https://support.google.com/chrome/answer/173424?hl=zh-Hans)）阅读其他语言的 README。若要在 Colab 中学习，可打开上面的 **Other languages** Notebook，选择目标语言并明确启用翻译。该工具通过第三方 `deep-translator` 库将公开的 Markdown 说明文本发送给外部 Google 翻译服务，不发送代码、数据集或实验结果用于翻译。需要网络连接；服务可能不可用，部分文本可能保留原文。请核对机器翻译后再使用。各语言版本共用代码、参数名称、CSV 列名和技术输出。英文、日文和简体中文版本无需翻译服务。
 
 
 ## 本地安装
 
-使用 Python 3.10 或更高版本，从 PyPI 安装与快速入门相同的 v0.4.2。
+请使用 Python 3.10 或更高版本安装下载的 v0.4.3 wheel。
 
 ```bash
-python -m pip install rda-means==0.4.2
+python -m pip install ./rda_means-0.4.3-py3-none-any.whl
 ```
 
 要运行仓库示例或开发软件，请克隆源码仓库：
@@ -133,13 +135,11 @@ Demo 是有限的迭代上限搜索演示，不是各方法最优性能的排名
 
 ## 许可证和引用
 
-原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。
+原始软件及附属文档采用 [MIT License](LICENSE)。外部依赖项及数据集遵循各自的使用条款，见 [NOTICE](NOTICE.md) 和 [依赖项清单](docs/THIRD_PARTY_REVIEW.md)。请使用 [CITATION.cff](CITATION.cff) 引用准确的软件版本。v0.4.0 已存档至 Zenodo：[版本 DOI](https://doi.org/10.5281/zenodo.25108293)；[概念 DOI（所有版本）](https://doi.org/10.5281/zenodo.25108292)。
 
-**当前版本（v0.4.2）**
+[CITATION.cff](CITATION.cff) · RDA-means v0.4.3
 
-引用此版本时，请使用[版本专属 DOI](https://doi.org/10.5281/zenodo.25193976)。 [GitHub 发布页](https://github.com/taniokah/rda-means/releases/tag/v0.4.2) · [CITATION.cff](CITATION.cff) · [所有版本的概念 DOI](https://doi.org/10.5281/zenodo.25108292)
 
-> Tanioka, H. (2026). *RDA-means: Relocation with Delta Updates and Annealing* (v0.4.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25193976>.
 
 **历史版本（v0.4.0）。**
 

@@ -1,14 +1,18 @@
 # RDA-means
 
+[Reproduce the comparisons](benchmarks/paper/README.md) · [CPU notebook](notebooks/RDA_means_Paper_CPU_v043.ipynb)
+
 [English (EN)](README.md) · [日本語 (JA)](README_JA.md) · [简体中文 (CN)](README_CN.md) · [Other languages / 翻訳 / 翻译](#other-languages)
 
 <p align="center">
   <img src="assets/cat-icon.png" width="128" alt="RDA-means cat icon">
 </p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Version: 0.4.3](https://img.shields.io/badge/version-0.4.3-blue.svg) [![PyPI](https://img.shields.io/pypi/v/rda-means)](https://pypi.org/project/rda-means/) [![Zenodo concept DOI](https://zenodo.org/badge/github/1490912004.svg)](https://doi.org/10.5281/zenodo.25108292)
 
 Relocation with Delta Updates and Annealing: time-budgeted k-means-type clustering with exact objective deltas, sequential relocation and annealing. A single Python API supports dense arrays and sparse CSR matrices. Experimental indexed CPU and hybrid CUDA execution accelerate index construction and candidate screening, while relocation remains sequential.
+
+**v0.4.3 selects a CPU CSR index automatically.** On nonnegative CSR inputs, native CPU fits use contiguous postings from 128 clusters onward and linked postings below 128. Set `csr_index="linked"` to keep the previous CSR layout. See the [API](docs/API.md#cpu-csr-index) and [measurements](release_validation/v043/README.md).
 
 **v0.4.2 adds memory-aware blocking for dense GPU execution.** Given a dense matrix `X`, request CUDA explicitly. The planner chooses the fewest blocks estimated to fit. Set `gpu_block_rows=4096` to cap the block size. CPU remains the default. GPU execution requires compatible CUDA and CuPy.
 
@@ -22,7 +26,7 @@ print(model.gpu_profile_["block_rows"], model.gpu_profile_["gemms"])
 
 [Release notes](RELEASE_NOTES_v0.4.2.md) · [GPU validation](release_validation/v042/README.md)
 
-**Resource-aware configuration (introduced in v0.4.1)** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
+**Version 0.4.1 — resource-aware automatic configuration.** The existing learning engines and manual defaults are unchanged. Enable automatic mode explicitly to choose Dense/CSR, CPU thread count and time budget within estimated resource ceilings. `balanced` is the default policy in automatic mode; `fast` and `quality` are also available. [API](docs/API.md) · [Automatic configuration](docs/AUTO_CONFIGURATION.md) · [Validation](release_validation/v041/README.md).
 
 ```python
 from sklearn.datasets import load_digits
@@ -45,7 +49,7 @@ print(model.get_execution_report())
 
 Pilot 08 confirm: 54/54 conditions per policy met the target against a 60-second-budget reference for the selected execution configuration (162/162, Intel Xeon with two available threads, Tesla T4). These results are not accuracy guarantees. Auto selects CPU in this version; CSR indexed CPU and hybrid CUDA remain manually selectable. Time budgets are not hard wall-clock limits and memory ceilings are estimates. Explicit numeric budgets override the time policy. The auto cap (default 60 s) may override the nominal floors.
 
-The Quickstarts use **v0.4.2** for the basic tutorial and dense GPU example. You can explore block sizes on a CPU. The optional historical CPU and GPU comparisons and the unified benchmark use v0.4.0 for reproducibility.
+The basic Quickstarts use 0.4.1; the optional CPU/GPU comparison sections and historical benchmark reproduce 0.4.0.
 
 ## Quickstart: handwritten digits
 
@@ -54,8 +58,6 @@ The Quickstarts use **v0.4.2** for the basic tutorial and dense GPU example. You
 | English (EN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart.ipynb) |
 | 日本語 (JA) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_JA.ipynb) |
 | 简体中文 (CN) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_CN.ipynb) |
-| Español (ES) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_ES.ipynb) |
-| Français (FR) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_FR.ipynb) |
 | Other languages / 自動翻訳 / 自动翻译 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taniokah/rda-means/blob/main/notebooks/RDA_means_Quickstart_Translate.ipynb) |
 
 Learn clustering with handwritten digits: visualize cluster centers, change the number of clusters, evaluate results and compare RDA-means with Lloyd, Elkan, MiniBatchKMeans and optional official e-means. Optional CPU and GPU sections compare additional methods on dense and sparse data using the existing v0.4.0 benchmark. The basic section needs only a CPU and PyPI; no ZIP or Google Drive is required. Additional comparisons are off by default.
@@ -63,14 +65,14 @@ Learn clustering with handwritten digits: visualize cluster centers, change the 
 <a id="other-languages"></a>
 ### Other languages
 
-Choose **Other languages** to translate the English Quickstart locally on a CPU. Set a language code such as `fr` or `es`, then run all cells. Spanish (`es`, default) and French (`fr`) use prepared translations when the English source matches. Other targets and explicit model mode use [M2M100 INT8](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) with CTranslate2. The initial model download is about 496 MB. The notebook retrieves public files and keeps the translation on the CPU. Code cells and links are preserved. Review technical wording and any fragments flagged as `PARTIAL`. For the README, you can use your browser’s page translation.
+Use your browser's page translation (e.g. [Chrome translation](https://support.google.com/chrome/answer/173424)) to read this README in another language. For Colab, use the **Other languages** notebook above to create a translated copy of the English Quickstart. Select a target language and explicitly enable translation. It sends only public explanatory Markdown to an external Google Translate service through the third-party `deep-translator` library; no code, datasets or results are sent to translation. It requires Internet access, may be unavailable, and may leave untranslated passages. Review machine-translated explanations before use. Code, parameter names, CSV columns and technical output are shared across all languages. The English, Japanese and Simplified Chinese editions work without translation services.
 
 ## Install locally
 
-With Python 3.10 or later, install the same v0.4.2 release used by the Quickstarts from PyPI.
+Install the downloaded v0.4.3 wheel with Python 3.10 or later.
 
 ```bash
-python -m pip install rda-means==0.4.2
+python -m pip install ./rda_means-0.4.3-py3-none-any.whl
 ```
 
 To run the repository examples or develop the software, clone the source repository:
@@ -132,13 +134,11 @@ Gaussian and synthetic CSR, k-means++ initialization, historical v0.3.3 A100 run
 
 ## License and citation
 
-Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md).
+Original software and associated documentation: [MIT License](LICENSE). External dependencies and datasets retain their own terms; see [NOTICE](NOTICE.md) and [dependency inventory](docs/THIRD_PARTY_REVIEW.md). Cite the exact software version using [CITATION.cff](CITATION.cff). The v0.4.0 release is archived on Zenodo: [version DOI](https://doi.org/10.5281/zenodo.25108293); [concept DOI (all versions)](https://doi.org/10.5281/zenodo.25108292).
 
-**Current release (v0.4.2)**
+[CITATION.cff](CITATION.cff) · RDA-means v0.4.3
 
-Cite [the archived software](https://doi.org/10.5281/zenodo.25193976). [GitHub release](https://github.com/taniokah/rda-means/releases/tag/v0.4.2) · [CITATION.cff](CITATION.cff) · [All versions](https://doi.org/10.5281/zenodo.25108292)
 
-> Tanioka, H. (2026). *RDA-means: Relocation with Delta Updates and Annealing* (v0.4.2) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25193976>.
 
 **Historical release (v0.4.0).**
 
