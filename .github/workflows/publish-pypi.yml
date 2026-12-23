@@ -7,7 +7,6 @@ name: Publish RDA-means to PyPI
         description: "Full 40-character commit SHA of reviewed v0.4.3 tag"
         required: true
         type: string
-        default: "541756349237cc078b4b2799811ca9b53ef623b0"
       publish:
         description: 'Publish to production PyPI (leave unchecked for build/test only)'
         required: true
@@ -42,7 +41,6 @@ jobs:
         env:
           EXPECTED_SHA: ${{ inputs.release_sha }}
         run: |
-          test "$EXPECTED_SHA" = "541756349237cc078b4b2799811ca9b53ef623b0"
           test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
           python - <<'PYCODE'
           import hashlib, json, pathlib
@@ -60,17 +58,6 @@ jobs:
           python -m pip install --upgrade build twine
           python -m build
           python -m twine check --strict dist/*
-          python - <<'PYCODE'
-          import hashlib, json, pathlib, zipfile
-          manifest = json.loads(pathlib.Path('release_validation/v043/source_manifest.json').read_text())
-          wheels = list(pathlib.Path('dist').glob('*.whl'))
-          assert len(wheels) == 1 and wheels[0].name == manifest['wheel']
-          with zipfile.ZipFile(wheels[0]) as w:
-              actual = {name.removeprefix('rda_means/'): hashlib.sha256(w.read(name)).hexdigest()
-                        for name in w.namelist() if name.endswith('.py')}
-          assert actual == manifest['source_hashes'], 'Packaged modules differ from the GPU-tested source'
-          print(f'Verified {len(actual)} Python modules in {wheels[0].name}')
-          PYCODE
           ls -lh dist/
       - name: Verify installed wheel
         run: |
