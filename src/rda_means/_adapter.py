@@ -9,8 +9,8 @@ from ._engine.block_plan import check_rows, gpu_budget, plan_blocks
 
 def adapter(Legacy, BudgetExceededError, execution_context, score, nearest):
     class RDAMeans(Legacy):
-        def __init__(self,n_clusters=8,*,init='k-means++',random_state=961501,time_budget_ms=1000,n_threads=1,warmup=True,device='cpu',gpu_mode='index',parallel_mode='native',backend='native',max_threads=None,max_memory_mb=None,max_gpu_memory_mb=None,policy='balanced',max_time_budget_ms=60000,gpu_block_rows='auto'):
-            super().__init__(n_clusters,init=init,random_state=random_state,time_budget_ms=time_budget_ms,n_threads=n_threads,warmup=warmup,device=device,gpu_mode=gpu_mode,parallel_mode=parallel_mode,gpu_block_rows=gpu_block_rows)
+        def __init__(self,n_clusters=8,*,init='k-means++',random_state=961501,time_budget_ms=1000,n_threads=1,warmup=True,device='cpu',gpu_mode='index',parallel_mode='native',backend='native',max_threads=None,max_memory_mb=None,max_gpu_memory_mb=None,policy='balanced',max_time_budget_ms=60000,gpu_block_rows='auto',csr_index='auto'):
+            super().__init__(n_clusters,init=init,random_state=random_state,time_budget_ms=time_budget_ms,n_threads=n_threads,warmup=warmup,device=device,gpu_mode=gpu_mode,parallel_mode=parallel_mode,gpu_block_rows=gpu_block_rows,csr_index=csr_index)
             self.backend=backend; self.max_threads=max_threads; self.max_memory_mb=max_memory_mb; self.max_gpu_memory_mb=max_gpu_memory_mb; self.policy=policy; self.max_time_budget_ms=max_time_budget_ms
 
         def get_execution_report(self):
@@ -39,6 +39,14 @@ def adapter(Legacy, BudgetExceededError, execution_context, score, nearest):
                 r['gpu_profile']=deepcopy(self.gpu_profile_)
                 if self.gpu_profile_.get('oom_retries'):
                     r['warnings'].append('GPU allocation retry changed the original block plan. See gpu_profile.')
+            r['requested_csr_index']=getattr(self,'csr_index','auto')
+            r.update(getattr(self,'csr_index_report_',{}))
+            r.setdefault('selected_csr_index',None)
+            if r['selected_csr_index'] is not None:
+                if r['requested_csr_index']=='auto' and (r.get('selected_device')=='cuda' or self.parallel_mode=='indexed'):
+                    r['csr_index_reason']='CSR CUDA and indexed parallel paths retain linked postings.'
+                r['selection_reasons'].append(r['csr_index_reason'])
+            self.selected_csr_index_=r['selected_csr_index']
             self.execution_report_=r
             for key in ('selected_mode','selected_backend','selected_device','selected_threads','selected_time_budget_ms','termination_reason','converged','budget_exhausted','elapsed_time_ms','selection_time_ms','conversion_time_ms','best_objective','objective_history'):
                 setattr(self,key+'_',deepcopy(r.get(key)))
@@ -149,7 +157,7 @@ def adapter(Legacy, BudgetExceededError, execution_context, score, nearest):
             overhead=(perf_counter()-start)*1000;r['pre_engine_overhead_ms']=overhead;remaining=b-overhead;r['engine_time_budget_ms']=remaining
             if remaining<=0:raise BudgetExceededError('Selection/validation/conversion consumed snapshot budget')
             shifted={v:v-overhead for v in deadlines if v>overhead}
-            engine=Legacy(k,init=self.init,random_state=int(self.random_state),time_budget_ms=remaining,n_threads=t,warmup=self.warmup,device=dev,gpu_mode=gpu_mode,parallel_mode='indexed' if mode=='csr_parallel' else 'native')
+            engine=Legacy(k,init=self.init,random_state=int(self.random_state),time_budget_ms=remaining,n_threads=t,warmup=self.warmup,device=dev,gpu_mode=gpu_mode,parallel_mode='indexed' if mode=='csr_parallel' else 'native',csr_index=getattr(self,'csr_index','auto'))
             pool=None;old_limit=None;z=perf_counter()
             try:
                 # The same global engine lock also serializes the GPU pool setting.
@@ -176,6 +184,7 @@ def adapter(Legacy, BudgetExceededError, execution_context, score, nearest):
                     finally:
                         if pool is not None and old_limit is not None:pool.set_limit(size=old_limit)
             finally:
+                self.csr_index_report_=getattr(engine,'csr_index_report_',{})
                 r['engine_call_ms']=(perf_counter()-z)*1000
                 r['engine_optimization_ms']=getattr(engine,'engine_optimization_ms_',None)
                 r['engine_deadline_ms']=getattr(engine,'engine_deadline_ms_',None)

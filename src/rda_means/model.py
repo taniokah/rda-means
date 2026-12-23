@@ -34,7 +34,7 @@ class RDAMeans:
     """
     def __init__(self, n_clusters=8, *, init='k-means++', random_state=961501,
                  time_budget_ms=1000, n_threads=1, warmup=True, device="cpu", gpu_mode="index", parallel_mode="native",
-                 gpu_block_rows='auto', gpu_budget_bytes=None):
+                 gpu_block_rows='auto', gpu_budget_bytes=None, csr_index='auto'):
         self.n_clusters = n_clusters
         self.init = init
         self.random_state = random_state
@@ -46,6 +46,7 @@ class RDAMeans:
         self.parallel_mode = parallel_mode
         self.gpu_block_rows = gpu_block_rows
         self.gpu_budget_bytes = gpu_budget_bytes
+        self.csr_index = csr_index
 
     def _input(self, X, *, training=False):
         if sparse.issparse(X):
@@ -81,6 +82,17 @@ class RDAMeans:
             raise NotImplementedError("Indexed CPU parallelism supports CSR on CPU only")
         if self.device == 'cuda' and (self.gpu_mode in ('dense','dense_rank')) == sparse.issparse(X):
             raise ValueError('Use dense/dense_rank for dense CUDA and index/both for CSR CUDA')
+        request = getattr(self, 'csr_index', 'auto')
+        if request not in ('auto','linked','packed'):
+            raise ValueError('csr_index must be auto, linked or packed')
+        self.csr_index_report_ = {}
+        if not sparse.issparse(X):
+            if request != 'auto':
+                raise ValueError("Explicit csr_index requires the CSR backend")
+        elif self.device != 'cpu' or self.parallel_mode != 'native':
+            if request == 'packed':
+                raise ValueError("csr_index='packed' requires native CPU execution")
+            request = 'linked'
         budgets = tuple(sorted(set(map(float, checkpoints if checkpoints is not None else [self.time_budget_ms]))))
         if not budgets or not all(np.isfinite(b) and b > 0 for b in budgets):
             raise ValueError('Positive finite budgets required')
@@ -114,7 +126,8 @@ class RDAMeans:
                         ranker.cp.cuda.get_current_stream().synchronize()
                 if patch: patch.activate()
                 try:
-                    return fit_rda(X, self.n_clusters, self.random_state, kind, bs)
+                    return fit_rda(X, self.n_clusters, self.random_state, kind, bs,
+                                   csr_index=request, index_report=self.csr_index_report_)
                 finally:
                     if patch:
                         patch.deactivate()

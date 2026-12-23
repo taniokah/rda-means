@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3 — CSR index selection and CPU comparison suite
+
+- Add the [comparison runner and archived protocols](benchmarks/paper/README.md), Smartigan, k-sums I_m and I_s, SA controls, paired summaries and a CPU notebook.
+- Pass the selected CSR index through the development benchmark and record the actual layout.
+
+- Select packed or linked postings after CSR backend selection. Expose the choice and reason.
+- Add CPU parity tests for relocation, reheat, rollback and quenching. See [validation](release_validation/v043/README.md).
+
 ## 0.4.2 — dense GPU scoring and memory-aware block sizing
 
 - Add explicit CUDA modes `dense` for scoring and `dense_rank` for scoring and selected ranking stages. CPU retains sequential relocation and annealing decisions.

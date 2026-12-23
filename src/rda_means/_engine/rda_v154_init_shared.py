@@ -15,6 +15,7 @@ from typing import Iterable
 import numpy as np
 from numba import njit
 from scipy import sparse
+from . import packed_postings
 from .index_hartigan import indexed_hartigan_epoch
 from .legacy_inverted import _initialize, _index_from_sums, _posting_delta
 
@@ -24,7 +25,7 @@ HIGH_HEATS = (8.,16.,24.,48.,64.,32.,16.,8.,4.,12.,32.,48.,24.,8.)
 
 @njit(cache=True)
 def indexed_metropolis_block(indptr,indices,data,order,proposals,uniforms,
-                             labels,S,N,Q,xx,k,head,nex,prv,temperature):
+                             labels,S,N,Q,xx,k,head,nex,prv,temperature,packed_tail=None):
     """Exact deltas. Random candidate proposals with Metropolis acceptance."""
     moves=0;uphill=0
     for t in range(len(order)):
@@ -47,8 +48,14 @@ def indexed_metropolis_block(indptr,indices,data,order,proposals,uniforms,
             Q[b]+=xx[i]+2.*db
             for p in range(indptr[i],indptr[i+1]):
                 h=indices[p];v=data[p]
-                _posting_delta(h,a,-v,k,S,head,nex,prv)
-                _posting_delta(h,b,+v,k,S,head,nex,prv)
+                if packed_tail is None:
+                    _posting_delta(h,a,-v,k,S,head,nex,prv)
+                    _posting_delta(h,b,+v,k,S,head,nex,prv)
+                else:
+                    # The first three arrays are offsets, ends and cluster IDs.
+                    sums, pos = packed_tail
+                    packed_postings.change(S,k,h,a,-v,head,nex,prv,sums,pos)
+                    packed_postings.change(S,k,h,b, v,head,nex,prv,sums,pos)
             N[a]-=1;N[b]+=1;labels[i]=b;moves+=1
     return moves,uphill
 
@@ -82,7 +89,7 @@ def _random_partition(n,k,seed):
 
 def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy_epochs=3,
                     block=256,proposal_fraction=.55,anneal=True,
-                    max_reheats=1000):
+                    max_reheats=1000,csr_index='linked',index_report=None):
     """Snapshot centers of the best assigned-Train-SSE state by each deadline.
 
     No external oracle, validation or test data is used in selection. A computation
@@ -98,6 +105,20 @@ def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy
     X.indptr=np.ascontiguousarray(X.indptr);X.indices=np.ascontiguousarray(X.indices,dtype=np.int32)
     if not np.isfinite(X.data).all():raise ValueError('nonfinite sparse data')
     n,d=X.shape
+    if int(d)*int(k) > np.iinfo(np.int32).max:
+        raise ValueError('CSR index exceeds int32 address range')
+    layout, why = packed_postings.select_index(csr_index, k, X.data)
+    if index_report is not None:
+        index_report.update(selected_csr_index=layout, csr_index_reason=why)
+    # Resolve once per invocation, including any active legacy parallel patch.
+    if layout == 'packed':
+        sweep = packed_postings.packed_clear
+        def build_index(sums):
+            return packed_postings.build(sums, k, d, X.indices)
+    else:
+        sweep = indexed_hartigan_epoch
+        def build_index(sums):
+            return _index_from_sums(sums, k, d)
     # Memory/throughput adaptation only, independent of dataset identity.
     # Avoid copying million-element labels and large indexed sum tables after
     # every tiny improvement when N or D*K is very large.
@@ -156,7 +177,7 @@ def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy
     else:
         raise ValueError(start_kind)
     S,N,Q,_,xx=_initialize(X.indptr,X.indices,X.data,lab,k,d)
-    head,nex,prv=_index_from_sums(S,k,d)
+    postings=build_index(S)
     curr=float(xx.sum()-np.sum(Q/N))
     moment=save_completed()
     if moment<=budgets[-1]:
@@ -176,8 +197,8 @@ def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy
         moved_epoch=0
         for lo in range(0,n,block):
             if elapsed()>=budgets[-1]:break
-            moved=indexed_hartigan_epoch(X.indptr,X.indices,X.data,order[lo:lo+block],
-                       lab,S,N,Q,xx,k,head,nex,prv)
+            moved=sweep(X.indptr,X.indices,X.data,order[lo:lo+block],
+                       lab,S,N,Q,xx,k,*postings)
             moved_epoch+=int(moved)
             moment=save_completed()
             loss=float(xx.sum()-np.sum(Q/N))
@@ -211,7 +232,8 @@ def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy
             reheat_count+=1
             # Restore best TRAIN assigned-SSE state, then reheat + exact quench.
             lab[:],S[:],N[:],Q[:]=(a.copy() for a in best_state)
-            head,nex,prv=_index_from_sums(S,k,d)
+            del postings
+            postings=build_index(S)
             temp=temp0*(HEATS[ep] if ep<len(HEATS) else HIGH_HEATS[(ep-len(HEATS))%len(HIGH_HEATS)])
             cnt=min(n,max(1,int(round(proposal_fraction*n))))
             inds=np.ascontiguousarray(rr.choice(n,cnt,replace=False),np.int32)
@@ -220,14 +242,15 @@ def sparse_fit_path(X,k,seed,budgets=CHECKPOINTS,*,start_kind="partition",greedy
             for lo in range(0,cnt,block):
                 if elapsed()>=budgets[-1]:break
                 indexed_metropolis_block(X.indptr,X.indices,X.data,inds[lo:lo+block],
-                    proposals[lo:lo+block],unifs[lo:lo+block],lab,S,N,Q,xx,k,head,nex,prv,temp)
+                    proposals[lo:lo+block],unifs[lo:lo+block],lab,S,N,Q,xx,k,
+                    *postings[:3],temp,postings[3:] if layout == "packed" else None)
                 save_completed()
             if elapsed()>=budgets[-1]:break
             order=np.ascontiguousarray(rr.permutation(n),np.int32)
             for lo in range(0,n,block):
                 if elapsed()>=budgets[-1]:break
-                indexed_hartigan_epoch(X.indptr,X.indices,X.data,order[lo:lo+block],
-                    lab,S,N,Q,xx,k,head,nex,prv)
+                sweep(X.indptr,X.indices,X.data,order[lo:lo+block],
+                    lab,S,N,Q,xx,k,*postings)
                 moment=save_completed()
                 loss=float(xx.sum()-np.sum(Q/N))
                 if loss<best_loss-1e-9 and moment<=budgets[-1] and (not large_state or moment-best_time>=save_throttle_ms):

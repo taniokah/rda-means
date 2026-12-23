@@ -23,12 +23,13 @@ def hash_centers(C):
     return hashlib.sha256(np.ascontiguousarray(C,dtype=np.float64).tobytes()).hexdigest()
 
 
-def fit_rda(X,k,seed,kind,budgets,*,ranker=None):
+def fit_rda(X,k,seed,kind,budgets,*,ranker=None,csr_index='linked',index_report=None):
     """Return RDA snapshots; initialization always INCLUDED in reported elapsed time."""
     if sparse.issparse(X):
         if not sparse.isspmatrix_csr(X):raise TypeError('RDA sparse requires CSR')
         snaps,_=rda_sparse.sparse_fit_path(X,k,seed,budgets=budgets,
-                   start_kind='random_points' if kind=='random' else 'kmeans++',anneal=True)
+                   start_kind='random_points' if kind=='random' else 'kmeans++',anneal=True,
+                   csr_index=csr_index,index_report=index_report)
         return snaps
     # Dense: original v148 search core, common initial C0 chosen by same function.
     t0=time.perf_counter()

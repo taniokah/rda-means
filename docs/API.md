@@ -1,6 +1,6 @@
 # Python API
 
-`RDAMeans(n_clusters=8, *, init='k-means++', random_state=961501, time_budget_ms=1000, n_threads=1, warmup=True, device='cpu', gpu_mode='index', parallel_mode='native', backend='native', max_threads=None, max_memory_mb=None, max_gpu_memory_mb=None, policy='balanced', max_time_budget_ms=60000, gpu_block_rows='auto')`
+`RDAMeans(n_clusters=8, *, init='k-means++', random_state=961501, time_budget_ms=1000, n_threads=1, warmup=True, device='cpu', gpu_mode='index', parallel_mode='native', backend='native', max_threads=None, max_memory_mb=None, max_gpu_memory_mb=None, policy='balanced', max_time_budget_ms=60000, gpu_block_rows='auto', csr_index='auto')`
 
 `fit(X, checkpoints=None)` returns the estimator. `X` is a finite two-dimensional numeric dense array or `scipy.sparse.csr_matrix` with sorted indices and no duplicate coordinates. `2 <= n_clusters <= n_samples`. Convert other sparse formats and call `sum_duplicates()` and `sort_indices()` before fitting. `predict(X)` returns nearest-centroid labels. The labels are not the internal sequential relocation assignments.
 
@@ -17,6 +17,12 @@
 | parallel_mode | `native` or `indexed` (CPU CSR only; experimental) |
 
 Attributes: `labels_`, `cluster_centers_`, `mse_` (SSE/n), `time_ms_` (measured selected snapshot), `checkpoints_`, and execution profiles `parallel_profile_`/`gpu_profile_` where applicable. `BudgetExceededError` is raised if no final trained snapshot fits the budget. JIT, warmup, validation and post-fit scoring are not included in `time_ms_`; this is not a hard wall-time limit. Dense indexed CPU is unsupported. GPU modes are hybrid, not GPU-resident sequential relocation. Use independent processes for simultaneous experiments. Do not assume sklearn estimator cloning or all sklearn methods are supported.
+
+## CPU CSR index
+
+The `csr_index` options are `auto` (default), `linked` and `packed`. Automatic index selection runs even with the default `backend="native"`. For nonnegative native CPU CSR, it uses packed postings when `n_clusters >= 128`. Lower counts and signed inputs use linked postings. The CUDA and indexed CPU parallel CSR implementations retain linked postings. Explicit packed requests require nonnegative CPU CSR and `parallel_mode="native"`. Both explicit index choices require a CSR backend. To force the representation, use `backend="csr"` as well. Dense fits with automatic index selection have `selected_csr_index_ = None`.
+
+Inspect `selected_csr_index_` and `get_execution_report()` fields `requested_csr_index`, `selected_csr_index`, and (for CSR fits) `csr_index_reason`. A faster kernel can complete more steps within the same budget. Reproducing the legacy layout does not guarantee identical timed snapshots. See [validation](../release_validation/v043/README.md).
 
 ## Dense CUDA block planning
 

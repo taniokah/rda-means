@@ -17,7 +17,7 @@ SEEDS = tuple(range(961501, 961506))
 BUDGETS = (5.,50.,500.,1000.,2000.,10000.,60000.)
 METHODS = ('RDA-CPU','Lloyd','Elkan','MiniBatchKMeans')
 
-def run(out, smoke=False, datasets=None):
+def run(out, smoke=False, datasets=None, csr_index="auto"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if any((out / name).exists() for name in ('run.json','results.csv','cap_audit.json')):
@@ -27,7 +27,7 @@ def run(out, smoke=False, datasets=None):
         raise ValueError('Use distinct datasets from the 21-case registry')
     seeds = SEEDS[:1] if smoke else SEEDS
     budgets = BUDGETS[:3] if smoke else BUDGETS
-    manifest = dict(smoke=smoke, datasets=cases, seeds=seeds, budgets_ms=budgets, methods=METHODS,
+    manifest = dict(csr_index=csr_index,smoke=smoke, datasets=cases, seeds=seeds, budgets_ms=budgets, methods=METHODS,
                     threads=1, platform=platform.platform(), packages={p:version(p) for p in ('numpy','scipy','scikit-learn','numba','threadpoolctl')},
                     protocol='development_cpu_fit_only_v1', cap_search='smoke_limited_1_2_5' if smoke else 'original_dynamic_grid', complete=False)
     (out/'run.json').write_text(json.dumps(manifest, indent=2))
@@ -42,12 +42,14 @@ def run(out, smoke=False, datasets=None):
                     def record(method,b,C,dt,stage,cap):
                         ready=C is not None and np.isfinite(dt) and dt<=b+1e-8
                         row=dict(dataset=name,seed=seed,init=kind,method=method,threads=1,budget_ms=b,
+                                 selected_csr_index=report_index.get('selected_csr_index') if method=='RDA-CPU' else None,
                                  ready=bool(ready),status='COMPLETE' if ready else 'TIMEOUT',
                                  time_ms=float(dt) if ready else None,stage=stage,iterations=cap,init_sha256=expected,**hashes)
                         row.update({n:score(z,C) if ready else None for n,z in [('train',X),('val',V),('test',T)]})
                         rows.append(row)
-                    for _ in range(2):fit_rda(X,k,seed,kind,(2000.,))
-                    states=fit_rda(X,k,seed,kind,budgets)
+                    for _ in range(2):fit_rda(X,k,seed,kind,(2000.,),csr_index=csr_index)
+                    report_index={}
+                    states=fit_rda(X,k,seed,kind,budgets,csr_index=csr_index,index_report=report_index)
                     for b in budgets:
                         s=states[b];record('RDA-CPU',b,s['centers'] if s['ready'] else None,s['time_ms'],s['stage'],-1)
                     for method in METHODS[1:]:
@@ -85,5 +87,6 @@ def run(out, smoke=False, datasets=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',required=True);p.add_argument('--smoke',action='store_true');p.add_argument('--dataset',action='append',choices=ds.PILOT)
-    a=p.parse_args();print(run(a.out,a.smoke,a.dataset))
+    p.add_argument("--csr-index",choices=("auto","linked","packed"),default="auto")
+    a=p.parse_args();print(run(a.out,a.smoke,a.dataset,a.csr_index))
 if __name__=='__main__':main()

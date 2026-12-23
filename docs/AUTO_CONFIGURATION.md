@@ -1,4 +1,6 @@
-# Resource-aware configuration (0.4.2)
+# Resource-aware configuration (0.4.3)
+
+After backend selection, the CSR index rule can choose contiguous postings on CPU. It does not select a dense backend or change the budget regression. See [CPU CSR index](API.md#cpu-csr-index).
 
 The CPU selection policies introduced in 0.4.1 remain in effect. Explicit dense GPU execution now includes per-fit [block planning](API.md#dense-cuda-block-planning). The historical benchmark continues to target 0.4.0.
 

@@ -1,5 +1,7 @@
 # Benchmark protocol (frozen v0.3.3)
 
+For Smartigan, k-sums, SA and the current release see [the paper experiments](../benchmarks/paper/README.md). This page documents the separate frozen runner.
+
 ## Unified benchmark (Linux/Colab)
 
 Use `notebooks/RDA_means_Unified_Benchmark_Colab_v040.ipynb` or the CLI below. Run commands from the repository root, in a dedicated environment. GPU setup requires a CUDA-compatible torch/CuPy/cuML runtime (T4 and L4 are smoke-tested in prior versions; G4 is the research reference); the setup script preserves it and installs isolated official Faiss/e-means and Flash-KMeans. R and IBM use Rscript and a separate Python 3.10 environment. Do not install competing Faiss wheels into the same environment.
